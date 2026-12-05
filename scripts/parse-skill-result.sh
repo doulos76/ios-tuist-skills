@@ -61,6 +61,15 @@ end
   list = data[k]
   unless list.is_a?(Array) && list.all? { |e| e.is_a?(Hash) && (keys - e.keys).empty? }
     errors << "#{k} must be a list of {#{keys.join(", ")}}"
+    next
+  end
+  if k == "dependency_edges_added"
+    list.each do |edge|
+      usage = edge["usage"]
+      unless usage.is_a?(String) && usage.match?(/\A(?:none-found|.+:[1-9][0-9]*(?:-[1-9][0-9]*)?)\z/)
+        errors << "#{k} usage must be none-found or <path>:<line> (optional -<line> range); got #{usage.inspect}"
+      end
+    end
   end
 end
 if data.key?("validation")

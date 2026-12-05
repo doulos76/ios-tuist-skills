@@ -11,9 +11,20 @@ set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MATRIX_FILE="$REPO_ROOT/tests/fixtures/ci-matrix.json"
-export XDG_CACHE_HOME=/tmp/tuist-local-validate/cache
-export XDG_STATE_HOME=/tmp/tuist-local-validate/state
-export XDG_DATA_HOME=/tmp/tuist-local-validate/data
+# Keep reusable caches private; a shared predictable path could be planted by another user.
+VALIDATE_TMPDIR="${TMPDIR:-/tmp}"
+VALIDATE_BASE="${VALIDATE_TMPDIR%/}/tuist-local-validate"
+if [ ! -e "$VALIDATE_BASE" ] && [ ! -L "$VALIDATE_BASE" ]; then
+  mkdir -m 700 "$VALIDATE_BASE" || exit 1
+fi
+if [ -L "$VALIDATE_BASE" ] || [ ! -d "$VALIDATE_BASE" ] || [ ! -O "$VALIDATE_BASE" ]; then
+  echo "Unsafe validation directory (must be a directory owned by the current user, not a symlink): $VALIDATE_BASE" >&2
+  exit 1
+fi
+chmod 700 "$VALIDATE_BASE" || exit 1
+export XDG_CACHE_HOME="$VALIDATE_BASE/cache"
+export XDG_STATE_HOME="$VALIDATE_BASE/state"
+export XDG_DATA_HOME="$VALIDATE_BASE/data"
 mkdir -p "$XDG_CACHE_HOME" "$XDG_STATE_HOME" "$XDG_DATA_HOME"
 
 # Only run one fixture (e.g. `./scripts/validate-fixtures-locally.sh migrate-candidate`).

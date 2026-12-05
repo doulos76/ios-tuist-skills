@@ -49,7 +49,7 @@ unverified: [<item>, ...]
 | `outcome` | `completed`: did what was asked. `refused`: a Decision Rule said no (e.g. the modularization checklist was not met). `blocked`: a precondition, permission or environment problem stopped the work. `partial`: some requested steps done, others not (list them in `unverified`). |
 | `version_evidence` | `unavailable` when no Tuist Context was established. Otherwise a mapping: `effective` (the effective project version, or `null` for "none detected"), `source` (the Tool Version source that gave it, or `null`), `conflicts` (list of `"<path>: <value>"`, `[]` when none), `collected_by` (`script` when `scripts/collect-version-evidence.sh` output was used, `manual` when the prose procedure was followed). |
 | `files_changed` | Paths, relative to the project root, that the skill created, modified or deleted. Exclude Tuist-generated artifacts (`*.xcodeproj`, `*.xcworkspace`, `Derived/`). `[]` for a read-only skill. |
-| `dependency_edges_added` | One `{from, to, usage}` per target dependency the skill added. `usage` is the `file:line` reported by `scripts/check-consumer-edges.sh`, or `none-found`. |
+| `dependency_edges_added` | One `{from, to, usage}` per target dependency the skill added. `usage` is a string: the `file:line` reported by `scripts/check-consumer-edges.sh` (optionally `file:line-line` for a range), or exactly `none-found`. Line numbers are positive integers; paths may contain spaces. |
 | `dependency_edges_removed` | One `{from, to}` per removed target dependency. |
 | `validation` | What actually ran: `pass`/`fail` only with the command's output shown above; otherwise `not-run`. |
 | `unverified` | Every item the human-readable "Unverified" section lists, one string each; `[]` when none. |
