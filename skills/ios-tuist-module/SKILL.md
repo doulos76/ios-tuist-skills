@@ -157,6 +157,11 @@ not used: <reason>" under Unverified Items.
 - Never migrate the surrounding project's unrelated conventions (folder
   integration style, test framework, etc.) as a side effect of the
   extraction.
+- Never create or edit CI definitions (workflows, Fastfile, CI scripts,
+  Makefile CI targets), even when moved tests would stop running in CI.
+  Report the coverage gap with the CI list's `file:line` under both
+  Unverified Items and Risks / Follow-up and in the result block's
+  `unverified` list; let the user decide.
 
 ## Validation
 
