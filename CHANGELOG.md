@@ -6,6 +6,44 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-06
+
+### Security
+
+- GitHub Actions are pinned to commit SHAs with weekly Dependabot updates (#90); workflows run
+  with `contents: read` and checkout no longer persists credentials.
+- `validate-fixtures-locally.sh` keeps its caches in an owner-only directory under `$TMPDIR`
+  instead of fixed `/tmp` paths (#90).
+- README has a Security section on prompt injection from project files (#90).
+
+### Fixed
+
+- `parse-skill-result.sh` rejects a `dependency_edges_added[].usage` that is not `none-found` or
+  `<path>:<line>[-<line>]` (#93).
+- `ios-tuist-module`: the result block example is inline in `SKILL.md` (#95). Valid blocks went
+  from 0/3 to 3/3 (Claude, `claude-opus-5-5`, one scenario).
+- `ios-tuist-module`: "never create or edit CI definitions" is stated in `SKILL.md`, not only in a
+  reference (#96). 2 of 6 runs before the change edited the CI file; 0 of 3 after.
+
+### Changed
+
+- `actions/checkout` 7.0.1 (#92) and `jdx/mise-action` 5.5.0 (#91).
+
+### Benchmark records
+
+- Module reruns (#94, #95, #96; N=3 each) under `docs/superpowers/benchmarks/2026-12-05-module-*`.
+
+### Known limitations
+
+- Three clean runs do not show the CI-edit behavior is fixed (prior rate 2 of 6).
+- In 2 of the 3 last runs the cited CI line range was inaccurate, although the reported gap was
+  correct.
+- Only the module and dependency result blocks have been measured since their examples were
+  added; the other eight skills only link to the contract and were not measured here.
+- `usage: none-found` was not exercised for `ios-tuist-module`. The range check does not require
+  the end line to be at least the start line.
+- The layer-skip review finding is still not detected (deferred).
+
 ## [0.9.3] - 2026-11-14
 
 ### Fixed
