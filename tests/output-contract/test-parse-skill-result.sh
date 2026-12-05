@@ -29,6 +29,20 @@ expect "malformed YAML exits 3"      malformed.md    3
 expect "bad enum values exit 4"      invalid-enum.md 4
 expect "two blocks exit 4"           two-blocks.md   4
 
+# The module skill's inline example must be a complete, parseable result.
+awk '
+  /^```ios-tuist-result[[:space:]]*$/ { in_result = 1; print; next }
+  in_result { print; if ($0 ~ /^```[[:space:]]*$/) in_result = 0 }
+' "$REPO_ROOT/skills/ios-tuist-module/SKILL.md" > "$TMP/module-example.md"
+"$PARSE" "$TMP/module-example.md" > /dev/null
+status=$?
+if [ "$status" -eq 0 ]; then
+  echo "ok   - module skill inline example"
+else
+  echo "FAIL - module skill inline example (exit $status, want 0)"
+  failures=$((failures + 1))
+fi
+
 # Generate usage samples from the otherwise-valid module result. Invalid values
 # must identify the offending value on stderr and leave stdout empty.
 # expect_usage <name> <YAML value> <exit code> <JSON value or bad-value text>
