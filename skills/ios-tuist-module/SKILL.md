@@ -255,3 +255,4 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-module`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+In the `ios-tuist-result` block, write `usage: none-found` for an added edge with no usage found.
