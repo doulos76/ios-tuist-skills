@@ -1,0 +1,48 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-module",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Project.swift",
+    "Checkout/Cart/Cart.swift",
+    "Checkout/Formatting/PriceFormatter.swift",
+    "PricingKit/Sources/PriceFormatter.swift",
+    "CheckoutTests/PriceFormatterTests.swift",
+    "CheckoutTests/CartTests.swift",
+    "PricingKit/Tests/PriceFormatterTests.swift",
+    "SettingsFeature/Sources/SettingsViewModel.swift"
+  ],
+  "dependency_edges_added": [
+    {
+      "from": "SettingsFeature",
+      "to": "PricingKit",
+      "usage": "SettingsFeature/Sources/SettingsViewModel.swift:13"
+    },
+    {
+      "from": "CheckoutFeature",
+      "to": "PricingKit",
+      "usage": "Checkout/Cart/Cart.swift:20"
+    },
+    {
+      "from": "PricingKitTests",
+      "to": "PricingKit",
+      "usage": "PricingKit/Tests/PriceFormatterTests.swift:5"
+    }
+  ],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "HomeFeature, CatalogDomain, CoreNetworking test schemes not re-run (unaffected by change)",
+    "CI has no PricingKit test step; PriceFormatter tests not covered in CI"
+  ]
+}
