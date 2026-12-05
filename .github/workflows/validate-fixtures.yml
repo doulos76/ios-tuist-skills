@@ -14,6 +14,9 @@ on:
   schedule:
     - cron: "0 18 * * 0"
 
+permissions:
+  contents: read
+
 # A new push to a PR supersedes the previous run. Pushes to main/develop
 # are never cancelled, so every merged commit keeps its own result.
 concurrency:
@@ -28,8 +31,9 @@ jobs:
       matrix: ${{ steps.select.outputs.matrix }}
       has_fixtures: ${{ steps.select.outputs.has_fixtures }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
           fetch-depth: 0
       - name: Select fixtures
         id: select
@@ -52,10 +56,12 @@ jobs:
       XDG_STATE_HOME: /tmp/tuist/state
       XDG_DATA_HOME: /tmp/tuist/data
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: Install fixture-pinned Tuist
-        uses: jdx/mise-action@v4
+        uses: jdx/mise-action@c2a87611a18de5b3828c5652fe268e992400cb5c # v4.3.0
         with:
           tool_versions: |
             tuist ${{ matrix.tuist }}
