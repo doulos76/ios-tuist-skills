@@ -256,3 +256,32 @@ After the sections above, end the response with exactly one
 with `skill: ios-tuist-module`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
 In the `ios-tuist-result` block, write `usage: none-found` for an added edge with no usage found.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for the NetworkingKit extraction above (use actual paths and version evidence):
+
+```ios-tuist-result
+skill: ios-tuist-module
+outcome: completed
+version_evidence:
+  effective: 4.x.y
+  source: .tool-versions
+  conflicts: []
+  collected_by: script
+files_changed:
+  - Project.swift
+  - App/Sources/Networking/Networking.swift
+  - App/Tests/NetworkingTests.swift
+  - NetworkingKit/Sources/Networking.swift
+  - NetworkingKitTests/NetworkingTests.swift
+  - FeatureX/Sources/Api.swift
+dependency_edges_added:
+  - {from: FeatureX, to: NetworkingKit, usage: "FeatureX/Sources/Api.swift:12"}
+dependency_edges_removed: []
+validation: {generate: pass, build: pass, test: pass}
+unverified: []
+```
