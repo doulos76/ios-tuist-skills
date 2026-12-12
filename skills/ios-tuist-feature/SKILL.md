@@ -121,6 +121,18 @@ is `ios-tuist-restyle` only, on explicitly named targets).
   feature, treat that as two things: the architectural change is a
   separate, explicit decision to confirm before proceeding, not something
   to fold in silently.
+- Never create or edit CI definitions (workflows, Fastfile, CI scripts,
+  Makefile CI targets). If a new test target falls outside CI test schemes,
+  report the gap with the CI list's `file:line` under both Unverified Items
+  and Risks / Follow-up and in the result block's `unverified` list; apply
+  [CI test scheme coverage](references/testing.md#ci-test-scheme-coverage)
+  for coverage checks and uncertainty reporting.
+- Never migrate existing test infrastructure (XCTest <-> Swift Testing)
+  or introduce Swift Testing into an XCTest-only area.
+- Never generate placeholder tests; test meaningful behavior introduced
+  by the feature.
+- Never convert the project's existing dependency integration mechanism,
+  per [dependencies](references/dependencies.md).
 
 ## Validation
 
@@ -188,3 +200,32 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-feature`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for the LoginFeature addition above (use actual paths and version evidence):
+
+```ios-tuist-result
+skill: ios-tuist-feature
+outcome: completed
+version_evidence:
+  effective: 4.x.y
+  source: .tool-versions
+  conflicts: []
+  collected_by: script
+files_changed:
+  - Project.swift
+  - LoginFeature/Sources/LoginView.swift
+  - LoginFeatureTests/LoginFeatureTests.swift
+  - App/Sources/App.swift
+dependency_edges_added:
+  - {from: LoginFeature, to: SharedUI, usage: "LoginFeature/Sources/LoginView.swift:2"}
+  - {from: LoginFeatureTests, to: LoginFeature, usage: "LoginFeatureTests/LoginFeatureTests.swift:2"}
+  - {from: App, to: LoginFeature, usage: "App/Sources/App.swift:2"}
+dependency_edges_removed: []
+validation: {generate: pass, build: pass, test: pass}
+unverified: []
+```

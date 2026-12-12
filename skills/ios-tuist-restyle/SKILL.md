@@ -298,3 +298,26 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-restyle`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for the per-target decisions above (FeatureA converted, SharedUI
+refused; use actual version evidence):
+
+```ios-tuist-result
+skill: ios-tuist-restyle
+outcome: completed
+version_evidence:
+  effective: 4.206.0
+  source: .tool-versions
+  conflicts: []
+  collected_by: script
+files_changed: [Project.swift]
+dependency_edges_added: []
+dependency_edges_removed: []
+validation: {generate: pass, build: pass, test: pass}
+unverified: []
+```

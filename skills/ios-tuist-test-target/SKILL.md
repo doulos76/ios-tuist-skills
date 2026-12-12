@@ -293,3 +293,29 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-test-target`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for the FeatureAIntegrationTests target above (use actual paths
+and version evidence):
+
+```ios-tuist-result
+skill: ios-tuist-test-target
+outcome: completed
+version_evidence:
+  effective: 4.206.0
+  source: .tool-versions
+  conflicts: []
+  collected_by: script
+files_changed:
+  - Project.swift
+  - FeatureAIntegrationTests/FeatureAIntegrationTestsPlaceholder.swift
+dependency_edges_added:
+  - {from: FeatureAIntegrationTests, to: FeatureA, usage: "FeatureAIntegrationTests/FeatureAIntegrationTestsPlaceholder.swift:4"}
+dependency_edges_removed: []
+validation: {generate: pass, build: pass, test: pass}
+unverified: []
+```
