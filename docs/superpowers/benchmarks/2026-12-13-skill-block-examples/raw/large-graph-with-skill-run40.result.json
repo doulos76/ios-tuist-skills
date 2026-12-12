@@ -1,0 +1,50 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-feature",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Project.swift",
+    "App/Sources/LargeGraphApp.swift",
+    "WishlistFeature/Sources/WishlistView.swift",
+    "WishlistFeature/Sources/WishlistViewModel.swift",
+    "WishlistFeature/Tests/WishlistFeatureTests.swift"
+  ],
+  "dependency_edges_added": [
+    {
+      "from": "WishlistFeature",
+      "to": "CatalogDomain",
+      "usage": "WishlistFeature/Sources/WishlistView.swift:1"
+    },
+    {
+      "from": "WishlistFeature",
+      "to": "CoreUI",
+      "usage": "WishlistFeature/Sources/WishlistViewModel.swift:2"
+    },
+    {
+      "from": "WishlistFeatureTests",
+      "to": "WishlistFeature",
+      "usage": "WishlistFeature/Tests/WishlistFeatureTests.swift:3"
+    },
+    {
+      "from": "App",
+      "to": "WishlistFeature",
+      "usage": "App/Sources/LargeGraphApp.swift:9"
+    }
+  ],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "WishlistFeatureTests is not covered by CI: test schemes at .github/workflows/ci.yml:33-53 do not include WishlistFeature",
+    "WishlistView was compiled but not checked visually"
+  ]
+}
