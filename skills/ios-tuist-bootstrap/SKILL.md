@@ -202,3 +202,29 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-bootstrap`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for the MyApp bootstrap above (use actual paths and version evidence):
+
+```ios-tuist-result
+skill: ios-tuist-bootstrap
+outcome: completed
+version_evidence:
+  effective: 4.x.y
+  source: tuist version
+  conflicts: []
+  collected_by: script
+files_changed:
+  - MyApp/Project.swift
+  - MyApp/App/Sources/MyApp.swift
+  - MyApp/App/Tests/MyAppTests.swift
+dependency_edges_added:
+  - {from: MyAppTests, to: App, usage: "MyApp/App/Tests/MyAppTests.swift:2"}
+dependency_edges_removed: []
+validation: {generate: pass, build: pass, test: pass}
+unverified: []
+```

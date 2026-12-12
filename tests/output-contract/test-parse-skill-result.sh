@@ -29,19 +29,31 @@ expect "malformed YAML exits 3"      malformed.md    3
 expect "bad enum values exit 4"      invalid-enum.md 4
 expect "two blocks exit 4"           two-blocks.md   4
 
-# The module skill's inline example must be a complete, parseable result.
-awk '
-  /^```ios-tuist-result[[:space:]]*$/ { in_result = 1; print; next }
-  in_result { print; if ($0 ~ /^```[[:space:]]*$/) in_result = 0 }
-' "$REPO_ROOT/skills/ios-tuist-module/SKILL.md" > "$TMP/module-example.md"
-"$PARSE" "$TMP/module-example.md" > /dev/null
-status=$?
-if [ "$status" -eq 0 ]; then
-  echo "ok   - module skill inline example"
-else
-  echo "FAIL - module skill inline example (exit $status, want 0)"
-  failures=$((failures + 1))
-fi
+# Every skill's inline example must parse and identify its own skill.
+for skill_file in "$REPO_ROOT"/skills/*/SKILL.md; do
+  skill="$(basename "$(dirname "$skill_file")")"
+  awk -v skill="$skill" '
+    /^```ios-tuist-result[[:space:]]*$/ { in_result = 1; print; next }
+    skill == "ios-tuist-dependency" && /^```yaml[[:space:]]*$/ {
+      if (getline > 0 && $0 ~ /^skill:/) {
+        in_result = 1
+        print "```ios-tuist-result"
+        print
+      }
+      next
+    }
+    in_result { print; if ($0 ~ /^```[[:space:]]*$/) in_result = 0 }
+  ' "$skill_file" > "$TMP/skill-example.md"
+  out="$("$PARSE" "$TMP/skill-example.md" 2>"$TMP/stderr")"
+  status=$?
+  if [ "$status" -eq 0 ] && printf '%s' "$out" | ruby -rjson -e \
+    'exit(JSON.parse(STDIN.read)["skill"] == ARGV[0] ? 0 : 1)' "$skill"; then
+    echo "ok   - $skill inline example"
+  else
+    echo "FAIL - $skill inline example (exit $status, want 0; skill must equal $skill; $(cat "$TMP/stderr"))"
+    failures=$((failures + 1))
+  fi
+done
 
 # Generate usage samples from the otherwise-valid module result. Invalid values
 # must identify the offending value on stderr and leave stdout empty.

@@ -163,3 +163,28 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-ci`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for an audit of the same workflow with no changes applied: the
+report lists the missing dependency cache as a finding, records Changes
+Made as none, and lists fixture validation not run under Unverified Items.
+
+```ios-tuist-result
+skill: ios-tuist-ci
+outcome: completed
+version_evidence:
+  effective: 4.x.y
+  source: .tool-versions
+  conflicts: []
+  collected_by: script
+files_changed: []
+dependency_edges_added: []
+dependency_edges_removed: []
+validation: {generate: not-run, build: not-run, test: not-run}
+unverified:
+  - Fixture validation not run (audit only; no changes applied).
+```

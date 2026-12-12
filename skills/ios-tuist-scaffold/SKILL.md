@@ -326,3 +326,30 @@ After the sections above, end the response with exactly one
 [references/output-contract.md](references/output-contract.md#ios-tuist-result-block),
 with `skill: ios-tuist-scaffold`. The block repeats facts from the sections above for
 tools; it never replaces them and never adds a claim they do not support.
+
+Use only the keys shown below. Allowed `outcome` values: `completed`,
+`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
+use braced flow mappings for edges.
+
+Example for the feature template above (use actual version evidence).
+The scratch scaffold run and Swift parse check are reported in Validation
+Performed; they are not generate, build, or test runs.
+
+```ios-tuist-result
+skill: ios-tuist-scaffold
+outcome: completed
+version_evidence:
+  effective: 4.206.0
+  source: .tool-versions
+  conflicts: []
+  collected_by: script
+files_changed:
+  - Tuist/Templates/feature/feature.swift
+  - Tuist/Templates/feature/viewmodel.stencil
+  - Tuist/Templates/feature/test.stencil
+dependency_edges_added: []
+dependency_edges_removed: []
+validation: {generate: not-run, build: not-run, test: not-run}
+unverified: []
+```
