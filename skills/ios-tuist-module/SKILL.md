@@ -162,6 +162,7 @@ not used: <reason>" under Unverified Items.
   Report the coverage gap with the CI list's `file:line` under both
   Unverified Items and Risks / Follow-up and in the result block's
   `unverified` list; let the user decide.
+- Never generate placeholder tests.
 
 ## Validation
 

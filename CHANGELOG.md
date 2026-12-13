@@ -6,6 +6,38 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.5] - 2026-12-13
+
+### Fixed
+
+- Eight skills (`architecture-review`, `bootstrap`, `ci`, `feature`, `migrate`, `restyle`,
+  `scaffold`, `test-target`) now carry an inline `ios-tuist-result` example in `SKILL.md`; before,
+  they only linked the contract (#100). A test parses every skill's example and checks its
+  `skill:` value.
+- `ios-tuist-feature`: four rules that lived only in references are stated in the skill body: never
+  edit CI definitions (report the gap with `file:line`), never migrate test infrastructure, no
+  placeholder tests, no change of the integration mechanism. `ios-tuist-module`: no placeholder
+  tests (#100).
+
+### Changed
+
+- `jdx/mise-action` 5.6.0 (#99).
+
+### Benchmark records
+
+- `docs/superpowers/benchmarks/2026-12-13-skill-block-examples/` (Claude, `claude-opus-5-5`, N=3
+  per scenario): `ios-tuist-feature` on `large-graph` and `ios-tuist-test-target` on
+  `test-target-candidate` gave 6/6 valid result blocks, 0/3 CI edits, and edge and file counts
+  matching the harness. No pre-change baseline exists for these two skills.
+
+### Known limitations
+
+- Six skills (`bootstrap`, `ci`, `migrate`, `restyle`, `scaffold`, `architecture-review`) have an
+  example checked only by the parser test, not by a run.
+- Rule compliance is measured for `feature` in one scenario only.
+- `usage: none-found` and `file:line` range accuracy: see 0.9.4; the layer-skip review finding is
+  still not detected (deferred).
+
 ## [0.9.4] - 2026-12-06
 
 ### Security

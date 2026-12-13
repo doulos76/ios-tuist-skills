@@ -1,0 +1,31 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-test-target",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Project.swift",
+    "FeatureB/Tests/FeatureBTests.swift"
+  ],
+  "dependency_edges_added": [
+    {
+      "from": "FeatureBTests",
+      "to": "FeatureB",
+      "usage": "FeatureB/Tests/FeatureBTests.swift:4"
+    }
+  ],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "CI test scheme list not found"
+  ]
+}
