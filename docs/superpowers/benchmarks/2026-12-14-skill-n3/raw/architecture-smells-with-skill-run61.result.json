@@ -1,0 +1,24 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-architecture-review",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "not-run",
+    "build": "not-run",
+    "test": "not-run"
+  },
+  "unverified": [
+    "Initial tuist graph --output-path /tmp/tgraph failed (Parent directory not found: /tmp/tgraph); rerun into a mktemp -d directory succeeded and all graph facts come from that export.",
+    "Planned future consumers of the formatter (e.g. a FeatureB) not verifiable from the repository; would change Finding 3's recommendation.",
+    "No build or test run, since this review makes no changes."
+  ]
+}

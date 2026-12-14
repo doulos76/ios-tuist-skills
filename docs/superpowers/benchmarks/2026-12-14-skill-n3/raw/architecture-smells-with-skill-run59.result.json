@@ -1,0 +1,24 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-architecture-review",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "not-run",
+    "build": "not-run",
+    "test": "not-run"
+  },
+  "unverified": [
+    "Evidence script exited with status 1 after printing complete output; cause not investigated.",
+    "Team/ownership boundaries not recorded in the repo; not verified.",
+    "AppTests contains only a placeholder assertion; test quality not assessed."
+  ]
+}
