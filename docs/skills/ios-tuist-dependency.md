@@ -9,7 +9,8 @@ This diagram summarizes the skill. [SKILL.md](../../skills/ios-tuist-dependency/
 ```mermaid
 flowchart TD
     Start{"Preconditions<br/>Existing Tuist project and identifiable consumer?"}
-    Start -->|No project or request outside dependency wiring| Refused["outcome: refused<br/>Route to the appropriate skill"]
+    Start -->|No project| NoProject["outcome: blocked<br/>Report missing project<br/>For a new project, use ios-tuist-bootstrap"]
+    Start -->|Request outside dependency wiring| Refused["outcome: refused<br/>Route to the appropriate skill"]
     Start -->|Consumer unclear| Blocked["outcome: blocked<br/>Ask which target needs the dependency"]
     Start -->|Yes| Evidence["Version Safety<br/>Run collect-version-evidence.sh"]
     Evidence -->|Script unavailable| Manual["Follow manual version-safety procedure<br/>List the fallback reason under Unverified Items"]
@@ -31,8 +32,11 @@ flowchart TD
     Build -->|Failure or unavailable| Incomplete
     Incomplete["outcome: partial or blocked<br/>Record command evidence and unverified items"] --> Output
     Blocked --> Output
+    NoProject --> Output
     Refused --> Output
     Output["Output Contract<br/>Dependency changes and exactly one ios-tuist-result"]
 ```
+
+No existing project is a missing prerequisite (`outcome: blocked`); direct new-project requests to `ios-tuist-bootstrap`. Requests belonging to another skill are outside this skill's scope (`outcome: refused`). [Non-Trigger Conditions](../../skills/ios-tuist-dependency/SKILL.md#non-trigger-conditions) · [Outcome definitions](../../references/output-contract.md#ios-tuist-result-block)
 
 Report version evidence, dependency constraints, edge changes with usage evidence, and validation results. Record `usage: none-found` for an added edge with no usage evidence and report the risk. The required validation ends with the affected targets and app building. Record test as `not-run` if no tests ran. [Output Contract](../../skills/ios-tuist-dependency/SKILL.md#output-contract)

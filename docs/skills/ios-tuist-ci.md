@@ -16,7 +16,7 @@ flowchart TD
     Evidence -->|Script ran| Version
     Manual --> Version["Evaluate manifest compatibility<br/>Use the project pin as the CI reference"]
     Version --> Inventory["1. Inventory jobs, triggers, runners, version pins,<br/>validation steps, and caches"]
-    Inventory --> Compare["2. Compare the workflow-installed Tuist with the project pin<br/>Report any mismatch"]
+    Inventory --> Compare["2. Compare the workflow-installed Tuist with the project pin<br/>Report mismatches only; do not change pins<br/>Pin changes are the user's decision"]
     Compare --> Findings["3. Identify evidence-backed caching, scoping,<br/>parallelization, or redundancy improvements"]
     Findings -->|Audit only| Audit["Report findings<br/>List fixture checks as unverified if skipped"]
     Findings -->|Edits proposed| Propose["4. Present the specific diff<br/>Preserve build, test, and lint coverage"]
@@ -36,5 +36,7 @@ flowchart TD
     Incomplete --> Output
     Output["Output Contract<br/>Findings, approved changes, and exactly one ios-tuist-result"]
 ```
+
+Report Tuist version-pin mismatches without changing pins; changing a pin is the user's decision. [Decision Rules](../../skills/ios-tuist-ci/SKILL.md#decision-rules)
 
 Report the workflows inspected and the evidence, risk or cost, and recommendation for each finding. Record the actual validation status for generate, build, and test, including `not-run` for audit-only work. [Output Contract](../../skills/ios-tuist-ci/SKILL.md#output-contract)
