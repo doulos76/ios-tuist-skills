@@ -6,13 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.6] - 2026-12-14
+
+Documentation and tooling only; `skills/` and `references/` are unchanged.
+
 ### Added
 
 - README routing map and a generated skill-resource graph, with a CI drift check driven by
   `scripts/gen-skill-graph.sh`. Fixed-input tests cover graph changes and relative links in the
   README and workflow documentation.
 - [Workflow index](docs/skills/README.md) and ten diagrams that summarize each skill's version
-  evidence, decisions, refusal paths, validation, and output contract.
+  evidence, decisions, refusal paths, validation, and output contract (#103, checked against each
+  `SKILL.md` in #104).
 - Read-only `scripts/skill-metrics.sh` and a
   [2026-12-14 source-size baseline](docs/superpowers/benchmarks/2026-12-14-skill-metrics/README.md).
   Word counts and `chars/4` estimates are report-only approximations, not runtime speed results.

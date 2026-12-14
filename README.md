@@ -7,7 +7,7 @@ repository conventions; generate compatible manifests; and verify
 meaningful changes with generate, build, and test commands instead of
 silently assuming the latest syntax.
 
-Current release: **0.9.5** (2026-12-13). See [CHANGELOG.md](CHANGELOG.md) and
+Current release: **0.9.6** (2026-12-14). See [CHANGELOG.md](CHANGELOG.md) and
 [GitHub Releases](https://github.com/doulos76/ios-tuist-skills/releases).
 
 ## Install the plugin
