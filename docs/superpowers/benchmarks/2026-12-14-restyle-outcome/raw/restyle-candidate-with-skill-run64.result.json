@@ -1,0 +1,25 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-restyle",
+  "outcome": "partial",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Project.swift"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "ExcludeFeature not converted: exclude pattern ExcludeFeature/Sources/Preview/** has no buildableFolders equivalent",
+    "CleanFeature static-framework resources: #9156/#9289 not reproduced on 4.206.0 in a scratch probe, but no upstream fix recorded (residual risk)"
+  ]
+}
