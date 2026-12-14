@@ -9,9 +9,12 @@ This diagram summarizes the skill. [SKILL.md](../../skills/ios-tuist-feature/SKI
 ```mermaid
 flowchart TD
     Start{"Preconditions<br/>Readable existing Tuist project<br/>and a feature code change?"}
-    Start -->|New project or dependency-only request| Refused["outcome: refused<br/>Route to bootstrap or dependency"]
+    Start -->|New project, dependency-only request, or module extraction| Refused["outcome: refused<br/>New project: ios-tuist-bootstrap<br/>Dependency only: ios-tuist-dependency<br/>Module extraction: ios-tuist-module"]
     Start -->|Project unreadable| Blocked["outcome: blocked<br/>Report missing project access"]
-    Start -->|Yes| Evidence["Version Safety<br/>Run collect-version-evidence.sh"]
+    Start -->|Yes| Architecture{"Architectural change also requested?"}
+    Architecture -->|Yes| Confirm["Confirm the architectural change<br/>as a separate explicit decision before proceeding"]
+    Architecture -->|No| Evidence["Version Safety<br/>Run collect-version-evidence.sh"]
+    Confirm -->|User confirms| Evidence
     Evidence -->|Script unavailable| Manual["Follow manual version-safety procedure<br/>List the fallback reason under Unverified Items"]
     Evidence -->|Script ran| Version
     Manual --> Version["Verify manifest compatibility with the project pin<br/>Report any active versus pinned mismatch"]

@@ -11,7 +11,7 @@ flowchart TD
     Start{"Preconditions<br/>Readable existing Tuist project for read-only review?"}
     Start -->|Yes| Evidence["Version Safety<br/>Run collect-version-evidence.sh"]
     Start -->|No readable project| Blocked["outcome: blocked<br/>Report unavailable evidence"]
-    Start -->|Edit requested| Refused["outcome: refused<br/>Refer to the skill for the requested edit"]
+    Start -->|Edit requested| Refused["outcome: refused<br/>Extraction: ios-tuist-module<br/>Feature changes: ios-tuist-feature<br/>Dependency changes: ios-tuist-dependency"]
     Evidence -->|Script unavailable| Manual["Follow manual version-safety procedure<br/>List the fallback reason under Unverified Items"]
     Evidence -->|Script ran| Version
     Manual --> Version["Establish manifest compatibility<br/>Report any active versus pinned mismatch"]

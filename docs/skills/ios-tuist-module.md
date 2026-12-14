@@ -9,6 +9,8 @@ This diagram summarizes the skill. [SKILL.md](../../skills/ios-tuist-module/SKIL
 ```mermaid
 flowchart TD
     Start{"Preconditions<br/>Readable Tuist project and identifiable existing code?"}
+    Start -->|New feature with nothing existing to extract| Feature["outcome: refused<br/>Route to ios-tuist-feature"]
+    Start -->|Opinion on splitting only; no extraction requested| Review["outcome: refused<br/>Route to ios-tuist-architecture-review"]
     Start -->|Missing prerequisite| Blocked["outcome: blocked<br/>Report missing project or extraction scope"]
     Start -->|Yes| Evidence["Version Safety<br/>Run collect-version-evidence.sh"]
     Evidence -->|Script unavailable| Manual["Follow manual version-safety procedure<br/>List the fallback reason under Unverified Items"]
@@ -25,6 +27,8 @@ flowchart TD
     EvidenceChecks -->|Checks passed| Output
     EvidenceChecks -->|Failure or unavailable check| Incomplete["outcome: partial or blocked<br/>Report failing schemes and unverified items"]
     Refused --> Output
+    Feature --> Output
+    Review --> Output
     Blocked --> Output
     Incomplete --> Output
     Output["Output Contract<br/>Extraction or refusal evidence and exactly one ios-tuist-result"]
