@@ -79,6 +79,28 @@ ruby -rshellwords -e '
   abort "migrate resume" unless args[1].include?("--resume") && !args[0].include?("--resume")
 ' "$T/commands"
 echo 'ok   - migrate print includes exact approval and resume'
+# Single-target scenarios must keep the requested target and test schemes aligned.
+for scenario in restyle-clean restyle-exclude; do
+  SKILL_BENCH_DIR=zz "$ROOT/scripts/run-skill-bench.sh" --print "$scenario" 1 > "$T/commands"
+  ruby -rshellwords -e '
+    lines = File.readlines(ARGV[0]).map { |line| Shellwords.split(line) }
+    target = ARGV[1] == "restyle-clean" ? "CleanFeature" : "ExcludeFeature"
+    turns = lines.select { |args| args.include?("claude") }
+    abort "single target prompt" unless turns.size == 1 &&
+      turns[0][turns[0].index("-p") + 1] == "Convert the #{target} target to buildable folders where it is safe."
+    prep = lines.find { |args| args.include?("prep") }
+    collect = lines.find { |args| args.include?("collect") }
+    [prep, collect].each do |args|
+      abort "restyle fixture" unless args && args.include?("restyle-candidate")
+    end
+    abort "benchmark directory" unless collect.include?("BENCH_DIR=zz") &&
+      collect.any? { |arg| arg.end_with?("/zz/transcripts/claude-run1.md") }
+    abort "test schemes" unless collect.include?("BENCH_TEST_SCHEMES=App #{target}")
+  ' "$T/commands" "$scenario"
+done
+SKILL_BENCH_DIR= "$ROOT/scripts/run-skill-bench.sh" --print restyle 1 > "$T/commands"
+grep -q 'BENCH_DIR=2026-12-14-skill-n3 ' "$T/commands"
+echo 'ok   - single-target restyle prompts, schemes and benchmark directory override/default'
 # Run the real runner in a scratch repository; external tools never leave these stubs.
 mkdir -p "$T/repo/scripts" "$T/bin" "$T/tmp" "$T/home"
 cp "$ROOT/scripts/run-skill-bench.sh" "$ROOT/scripts/bench-stream-metrics.sh" "$T/repo/scripts/"
@@ -162,6 +184,12 @@ grep -Fq -- '-p I approve the plan you proposed. Apply it.' "$LOG"
 grep -q '^install|||$' "$LOG"
 "$RUNNER" restyle 53 > /dev/null
 grep -q '^|||App CleanFeature$' "$LOG"
+SKILL_BENCH_DIR=zz "$RUNNER" restyle-clean 54 > /dev/null
+[ -f "$T/repo/docs/superpowers/benchmarks/zz/raw/restyle-candidate-with-skill-run54.metrics.json" ]
+[ "$(tail -1 "$LOG")" = '|||App CleanFeature' ]
+SKILL_BENCH_DIR=zz "$RUNNER" restyle-exclude 55 > /dev/null
+[ -f "$T/repo/docs/superpowers/benchmarks/zz/raw/restyle-candidate-with-skill-run55.metrics.json" ]
+[ "$(tail -1 "$LOG")" = '|||App ExcludeFeature' ]
 status=0
 "$RUNNER" ci 44 > /dev/null 2>&1 || status=$?
 [ "$status" -eq 2 ]

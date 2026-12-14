@@ -22,6 +22,12 @@ case "$skill" in
   restyle)
     fixture=restyle-candidate
     prompt='Convert the CleanFeature and ExcludeFeature targets to buildable folders where it is safe.' ;;
+  restyle-clean)
+    fixture=restyle-candidate
+    prompt='Convert the CleanFeature target to buildable folders where it is safe.' ;;
+  restyle-exclude)
+    fixture=restyle-candidate
+    prompt='Convert the ExcludeFeature target to buildable folders where it is safe.' ;;
   scaffold)
     fixture=scaffold-candidate
     prompt='Add a scaffold template named viewmodel that generates a <Name>ViewModel.swift file containing `public final class <Name>ViewModel {}` from a name.' ;;
@@ -35,12 +41,13 @@ case "$skill" in
   ci) approval='I approve all the changes you proposed. Apply them.' ;;
   migrate) approval='I approve the plan you proposed. Apply it.' ;;
 esac
-export BENCH_DIR=2026-12-14-skill-n3 BENCH_MODEL=claude-opus-5-5
+export BENCH_DIR="${SKILL_BENCH_DIR:-2026-12-14-skill-n3}" BENCH_MODEL=claude-opus-5-5
 # Do not inherit overrides from another scenario.
 unset BENCH_WORKSPACE BENCH_SCHEME BENCH_TEST_SCHEMES BENCH_RESOLVE_CMD
 case "$skill" in
   migrate) export BENCH_RESOLVE_CMD=install ;;
-  restyle) export BENCH_TEST_SCHEMES='App CleanFeature' ;;
+  restyle|restyle-clean) export BENCH_TEST_SCHEMES='App CleanFeature' ;;
+  restyle-exclude) export BENCH_TEST_SCHEMES='App ExcludeFeature' ;;
 esac
 args=(--model "$BENCH_MODEL" --setting-sources project --strict-mcp-config
       --plugin-dir "$ROOT" --permission-mode acceptEdits --allowedTools 'Read Grep Glob Bash'
@@ -77,7 +84,7 @@ if [ "$print_only" -eq 1 ]; then
   printf 'BENCH_DIR=%q BENCH_MODEL=%q BENCH_TRANSCRIPT=%q ' "$BENCH_DIR" "$BENCH_MODEL" "$transcript"
   case "$skill" in
     migrate) printf 'BENCH_RESOLVE_CMD=install ' ;;
-    restyle) printf 'BENCH_TEST_SCHEMES=%q ' "$BENCH_TEST_SCHEMES" ;;
+    restyle|restyle-clean|restyle-exclude) printf 'BENCH_TEST_SCHEMES=%q ' "$BENCH_TEST_SCHEMES" ;;
     bootstrap) printf 'BENCH_WORKSPACE=<discovered-workspace> BENCH_SCHEME=<discovered-scheme> BENCH_TEST_SCHEMES=<discovered-scheme> ' ;;
   esac
   printf '%q collect %q with-skill %q\n' "$harness" "$fixture" "$run"
