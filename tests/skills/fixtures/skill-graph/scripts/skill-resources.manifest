@@ -1,0 +1,14 @@
+# Intentionally out of order. The shared reference is both copied and linked.
+ios-tuist-beta references/shared.md
+ios-tuist-alpha templates/minimal/
+
+ios-tuist-alpha scripts/skill/collect.sh
+ios-tuist-alpha references/shared.md
+ios-tuist-alpha references/copy-only.md
+
+# Common resources must be grouped without edges, regardless of their names.
+ios-tuist-alpha references/all.md
+ios-tuist-beta references/all.md
+ios-tuist-gamma references/all.md
+ios-tuist-beta scripts/skill/collect.sh
+ios-tuist-gamma scripts/skill/collect.sh

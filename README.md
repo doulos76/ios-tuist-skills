@@ -7,7 +7,7 @@ repository conventions; generate compatible manifests; and verify
 meaningful changes with generate, build, and test commands instead of
 silently assuming the latest syntax.
 
-Current release: **0.9.5** (2026-12-13). See [CHANGELOG.md](CHANGELOG.md) and
+Current release: **0.9.6** (2026-12-14). See [CHANGELOG.md](CHANGELOG.md) and
 [GitHub Releases](https://github.com/doulos76/ios-tuist-skills/releases).
 
 ## Install the plugin
@@ -68,6 +68,102 @@ named targets and subject to its version and safety checks.
 | Convert named target to `buildableFolders` | `ios-tuist-restyle` |
 | Debug a generated project / flaky tests | official skills (the flaky-test skill relies on Tuist's server test insights at tuist.dev) |
 
+## Skill map
+
+### Route a request
+
+Start with the kind of Tuist work requested. Plain source edits such as
+renames, informational questions, and Git chores can proceed without a
+skill from this plugin. The routing cases cover those requests and the
+official Tuist plugin's workflows. [Routing cases](tests/routing/cases.yaml)
+
+```mermaid
+flowchart TD
+  Request([Request]) --> Project{Existing Tuist project?}
+  Project -->|No| Setup{Project setup?}
+  Setup -->|New project in an empty directory| Bootstrap["ios-tuist-bootstrap<br/>“Creates a new iOS project using Tuist”"]
+  Setup -->|Convert an existing Xcode project| Official["“official Tuist migrate skill”"]
+  Project -->|Yes| Review{Architecture review or CI audit/improvement?}
+  Review -->|Read-only architecture review| Architecture["ios-tuist-architecture-review<br/>“Diagnoses an existing Tuist project's target graph,<br/>dependency direction, and linkage choices”"]
+  Review -->|Existing CI workflow| CI["ios-tuist-ci<br/>“Audits an existing CI workflow<br/>for a Tuist-based iOS project”<br/>“applies improvements the user approves”"]
+  Review -->|No| Version{Version-only upgrade to a named Tuist version?}
+  Version -->|Yes| Migrate["ios-tuist-migrate<br/>“Moves a project's pinned Tuist version<br/>forward to a user-specified target version”"]
+  Version -->|No| Folders{Standalone buildableFolders conversion for named targets?}
+  Folders -->|Yes| Restyle["ios-tuist-restyle<br/>“Converts one or more explicitly<br/>user-named targets' folder integration”"]
+  Folders -->|No| Tests{New test target for one named existing target?}
+  Tests -->|Yes| TestTarget["ios-tuist-test-target<br/>“adding a unit, integration, or UI test target”"]
+  Tests -->|No| Template{Author a scaffold template from a concrete shape?}
+  Template -->|Yes| Scaffold["ios-tuist-scaffold<br/>“Authors one explicitly user-named<br/>tuist scaffold template”"]
+  Template -->|No| Extract{Extract existing code into a new module?}
+  Extract -->|Yes| Module["ios-tuist-module<br/>“Extracts existing code from a target<br/>into a new Tuist module/target”"]
+  Extract -->|No| Dependencies{Dependency declarations or target placement only?}
+  Dependencies -->|Yes| Dependency["ios-tuist-dependency<br/>“Adds, removes, or relocates Swift Package,<br/>binary, or local dependencies”"]
+  Dependencies -->|Feature work| Feature["ios-tuist-feature<br/>“Adds or modifies features in an<br/>existing Tuist-based iOS project”"]
+```
+
+### Bundled resources and handoffs
+
+Resources used by every skill appear in “All skills include” without edges.
+Solid edges show bundled copies and linked references used by some skills.
+Dotted edges show handoffs named in skill descriptions.
+
+<!-- BEGIN generated:skill-graph -->
+```mermaid
+flowchart LR
+  skill1["ios-tuist-architecture-review"]
+  skill2["ios-tuist-bootstrap"]
+  skill3["ios-tuist-ci"]
+  skill4["ios-tuist-dependency"]
+  skill5["ios-tuist-feature"]
+  skill6["ios-tuist-migrate"]
+  skill7["ios-tuist-module"]
+  skill8["ios-tuist-restyle"]
+  skill9["ios-tuist-scaffold"]
+  skill10["ios-tuist-test-target"]
+  ref1["references/dependencies.md"]
+  ref3["references/modularization.md"]
+  ref5["references/source-of-truth.md"]
+  ref6["references/testing.md"]
+  ref7["references/tuist-known-issues.md"]
+  script1["scripts/skill/check-consumer-edges.sh"]
+  template1["templates/clean/"]
+  template2["templates/feature-modular/"]
+  template3["templates/minimal/"]
+  subgraph all_skills["All skills include"]
+    ref2["references/evidence-driven-debugging.md"]
+    ref4["references/output-contract.md"]
+    ref8["references/version-safety.md"]
+    script2["scripts/skill/collect-version-evidence.sh"]
+  end
+  skill1 -->|linked copy| ref3
+  skill2 -->|linked copy| ref5
+  skill2 -->|copy| template1
+  skill2 -->|copy| template2
+  skill2 -->|copy| template3
+  skill4 -->|linked copy| ref1
+  skill4 -->|linked copy| ref3
+  skill4 -->|linked copy| ref5
+  skill4 -->|copy| script1
+  skill5 -->|linked copy| ref1
+  skill5 -->|linked copy| ref5
+  skill5 -->|linked copy| ref6
+  skill7 -->|linked copy| ref1
+  skill7 -->|linked copy| ref3
+  skill7 -->|linked copy| ref5
+  skill7 -->|linked copy| ref6
+  skill7 -->|copy| script1
+  skill8 -->|linked copy| ref7
+  skill10 -->|linked copy| ref6
+  skill2 -. handoff .-> skill5
+  skill4 -. handoff .-> skill5
+  skill4 -. handoff .-> skill6
+  skill5 -. handoff .-> skill2
+  skill5 -. handoff .-> skill4
+  skill5 -. handoff .-> skill7
+  skill7 -. handoff .-> skill5
+```
+<!-- END generated:skill-graph -->
+
 ## Skills
 
 ### `ios-tuist-bootstrap`
@@ -76,17 +172,23 @@ Creates a new Tuist iOS project from one of the repository's architecture
 templates after inspecting the active toolchain. Example: “Create a new
 SwiftUI iOS app using Tuist with a feature-modular structure.”
 
+→ [workflow](docs/skills/ios-tuist-bootstrap.md)
+
 ### `ios-tuist-feature`
 
 Adds a feature to an existing Tuist project while preserving its manifest,
 folder-integration, architecture, dependency, and testing conventions.
 Example: “Add LoginFeature to this project.”
 
+→ [workflow](docs/skills/ios-tuist-feature.md)
+
 ### `ios-tuist-dependency`
 
 Adds, removes, or relocates a package, binary, framework, or local dependency
 at the narrowest target that actually consumes it. Example: “Add Kingfisher
 only to ProfileFeature.”
+
+→ [workflow](docs/skills/ios-tuist-dependency.md)
 
 ### `ios-tuist-module`
 
@@ -96,11 +198,15 @@ extraction and reporting why when the checklist isn't concretely met.
 Example: "Extract the networking code into its own module called
 NetworkingKit."
 
+→ [workflow](docs/skills/ios-tuist-module.md)
+
 ### `ios-tuist-architecture-review`
 
 Diagnoses an existing project's target graph, dependency direction, and
 linkage choices, and reports findings with concrete evidence — makes no
 code changes. Example: "Review this project's architecture."
+
+→ [workflow](docs/skills/ios-tuist-architecture-review.md)
 
 ### `ios-tuist-ci`
 
@@ -108,6 +214,8 @@ Audits an existing CI workflow for a Tuist project — version-pin
 consistency, caching, redundant steps, parallelization — and applies
 improvements the user approves. Example: "Check our CI workflow for
 efficiency."
+
+→ [workflow](docs/skills/ios-tuist-ci.md)
 
 ### `ios-tuist-migrate`
 
@@ -118,6 +226,8 @@ repository permitted to change a project's Tuist version pin, and only
 on explicit request. Example: "Migrate this project from Tuist 3 to
 Tuist 4."
 
+→ [workflow](docs/skills/ios-tuist-migrate.md)
+
 ### `ios-tuist-restyle`
 
 Converts explicitly user-named targets' folder integration from
@@ -125,6 +235,8 @@ array-based sources/resources declarations to buildableFolders, gated by
 a per-target safety checklist — refuses any named target where an
 exclusion pattern, cross-target file reference, or other real risk would
 be silently lost. Example: "Convert FeatureA to buildableFolders."
+
+→ [workflow](docs/skills/ios-tuist-restyle.md)
 
 ### `ios-tuist-test-target`
 
@@ -135,6 +247,8 @@ test action. Refuses when a test target of the requested kind already
 exists. Generates a single labeled placeholder test only — never real
 coverage. Example: "Add a unit test target for FeatureA."
 
+→ [workflow](docs/skills/ios-tuist-test-target.md)
+
 ### `ios-tuist-scaffold`
 
 Authors one explicitly user-named `tuist scaffold` template — its
@@ -144,6 +258,8 @@ at in existing files, and verifies it by actually running `tuist
 scaffold` in a scratch location. Never runs the template against the
 real project tree. Example: "Turn this LoginFeature folder into a
 scaffold template named `feature`."
+
+→ [workflow](docs/skills/ios-tuist-scaffold.md)
 
 When invoking skills explicitly, Claude Code namespaces them with the plugin
 name, for example `/ios-tuist-skills:ios-tuist-bootstrap`.
