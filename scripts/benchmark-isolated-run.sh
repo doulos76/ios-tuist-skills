@@ -175,6 +175,7 @@ changed_filtered=unknown
     echo "Claude: $(claude --version 2>&1)"
   fi
   echo "Model: ${BENCH_MODEL:-unrecorded}"
+  echo "Tuist: $(mise exec -- tuist version 2>&1)"
   echo "Workdir: $WORKDIR"
   if [ "$condition" = baseline ]; then
     echo 'Plugin repo: none (baseline)'

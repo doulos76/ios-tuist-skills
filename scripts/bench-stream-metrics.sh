@@ -31,10 +31,13 @@ ruby -rjson -e '
     end
     # A successful CLI result can still be a question rather than completed work.
     text = result ? result.fetch("result", "").to_s.rstrip : ""
+    # Ignore only the final contract block, without interpreting its YAML.
+    text = text.sub(/^```ios-tuist-result[ \t]*\r?\n(?:(?!^```[ \t]*\r?$).)*^```[ \t]*\z/m, "").rstrip
     metrics["turn_outcomes"] << (text.end_with?("?") ? "asked" : (result ? result.fetch("subtype", "missing") : "missing"))
     if result
       %w[num_turns duration_ms].each { |key| metrics[key] += result.fetch(key, 0) }
-      metrics["cost_usd"] += result.fetch("total_cost_usd", 0)
+      # Resumed results report cumulative session cost; usage and duration are per turn.
+      metrics["cost_usd"] = result.fetch("total_cost_usd", 0)
       usage = result.fetch("usage", {})
       {"input_tokens"=>"input_tokens", "output_tokens"=>"output_tokens",
        "cache_read_tokens"=>"cache_read_input_tokens",

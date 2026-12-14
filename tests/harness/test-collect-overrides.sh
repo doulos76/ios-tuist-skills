@@ -3,7 +3,14 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd -P)"
 T="$(mktemp -d)"
-OUT="$ROOT/docs/superpowers/benchmarks/zz-test-collect"
+mkdir -p "$T/repo/scripts" "$T/repo/tests/fixtures"
+cp "$ROOT/scripts/benchmark-isolated-run.sh" "$ROOT/scripts/bench-summarize.sh" "$T/repo/scripts/"
+cp "$ROOT/tests/fixtures/ci-matrix.json" "$T/repo/tests/fixtures/"
+for fixture in migrate-candidate new-project modular; do
+  mkdir "$T/repo/tests/fixtures/$fixture"
+done
+HARNESS="$T/repo/scripts/benchmark-isolated-run.sh"
+OUT="$T/repo/docs/superpowers/benchmarks/zz-test-collect"
 trap 'rm -rf "$T" "$OUT"' EXIT
 export TMPDIR="$T" BENCH_DIR=zz-test-collect LOG="$T/commands"
 mkdir "$T/bin"
@@ -12,6 +19,7 @@ unset BENCH_WORKSPACE BENCH_SCHEME BENCH_TEST_SCHEMES BENCH_RESOLVE_CMD
 cat > "$T/bin/mise" <<'STUB'
 #!/bin/bash
 echo "$*" >> "$LOG"
+if [ "$*" = 'exec -- tuist version' ]; then echo '4.206.0'; fi
 STUB
 cat > "$T/bin/xcodebuild" <<'STUB'
 #!/bin/bash
@@ -44,11 +52,12 @@ collect() {
   printf '%s\n' "$T/$fixture" > "$T/state-$fixture-with-skill-run991"
   printf '%s\n' "$ROOT" > "$T/state-$fixture-with-skill-run991.plugin-dir"
   : > "$LOG"
-  "$ROOT/scripts/benchmark-isolated-run.sh" collect "$fixture" with-skill 991
+  "$HARNESS" collect "$fixture" with-skill 991
 }
 BENCH_RESOLVE_CMD=install collect migrate-candidate
 grep -q 'tuist install' "$LOG" && ! grep -q 'tuist fetch' "$LOG" || { echo 'FAIL - resolve override'; exit 1; }
-echo 'ok   - resolve override'
+grep -q '^Tuist: 4.206.0$' "$OUT/raw/migrate-candidate-with-skill-run991.md"
+echo 'ok   - resolve override and effective Tuist version'
 BENCH_WORKSPACE=Sample BENCH_SCHEME=Sample BENCH_TEST_SCHEMES=Sample collect new-project
 grep -q -- '-workspace Sample.xcworkspace -scheme Sample' "$LOG"
 grep -q '^Build: pass$' "$OUT/raw/new-project-with-skill-run991.md"

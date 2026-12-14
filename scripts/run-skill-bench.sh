@@ -30,6 +30,11 @@ case "$skill" in
     prompt="Review this project's architecture." ;;
   *) usage ;;
 esac
+approval=
+case "$skill" in
+  ci) approval='I approve all the changes you proposed. Apply them.' ;;
+  migrate) approval='I approve the plan you proposed. Apply it.' ;;
+esac
 export BENCH_DIR=2026-12-14-skill-n3 BENCH_MODEL=claude-opus-5-5
 # Do not inherit overrides from another scenario.
 unset BENCH_WORKSPACE BENCH_SCHEME BENCH_TEST_SCHEMES BENCH_RESOLVE_CMD
@@ -63,8 +68,8 @@ claude_turn() {
 if [ "$print_only" -eq 1 ]; then
   printf '%q prep %q with-skill %q --plugin-dir %q\n' "$harness" "$fixture" "$run" "$ROOT"
   claude_turn "$prompt" "$stream"
-  if [ "$skill" = ci ]; then
-    claude_turn 'I approve all the changes you proposed. Apply them.' "$stream2" --resume '<session_id>'
+  if [ -n "$approval" ]; then
+    claude_turn "$approval" "$stream2" --resume '<session_id>'
   fi
   if [ "$skill" = bootstrap ]; then
     echo 'cd <workdir> && mise exec -- tuist generate --no-open && xcodebuild -list -json -workspace <discovered-workspace>'
@@ -84,6 +89,13 @@ fi
   echo "Run already recorded: $fixture run$run" >&2; exit 2;
 }
 mkdir -p "$raw" "$output/raw" "$output/transcripts"
+# Prefer the pinned-version-aware mise without changing how other tools resolve.
+if [ -f "$HOME/.local/bin/mise" ]; then
+  mise_shim="$(mktemp -d "${TMPDIR:-/tmp}/skill-bench-mise.XXXXXX")"
+  trap 'rm -rf -- "$mise_shim"' EXIT
+  ln -s "$HOME/.local/bin/mise" "$mise_shim/mise"
+  export PATH="$mise_shim:$PATH"
+fi
 "$harness" prep "$fixture" with-skill "$run" --plugin-dir "$ROOT"
 IFS= read -r workdir < "${TMPDIR:-/tmp}/state-$fixture-with-skill-run$run"
 status1=0
@@ -91,7 +103,7 @@ claude_turn "$prompt" "$stream" || status1=$?
 streams=("$stream")
 "$ROOT/scripts/bench-stream-metrics.sh" "${streams[@]}" > "$metrics"
 status2=0
-if [ "$skill" = ci ]; then
+if [ -n "$approval" ]; then
   # Capture this before resuming; a review-only first turn must leave the workdir unchanged.
   changed="$(git -C "$workdir" status --porcelain --untracked-files=all | wc -l | tr -d ' ')"
   ruby -rjson -e '
@@ -103,7 +115,7 @@ if [ "$skill" = ci ]; then
   session="$(ruby -rjson -e 'print JSON.parse(File.read(ARGV[0]))["session_id"]' "$metrics")"
   subtype="$(ruby -rjson -e 'print JSON.parse(File.read(ARGV[0]))["result_subtype"]' "$metrics")"
   if [ "$status1" -eq 0 ] && [ "$subtype" = success ] && [ -n "$session" ]; then
-    claude_turn 'I approve all the changes you proposed. Apply them.' "$stream2" --resume "$session" || status2=$?
+    claude_turn "$approval" "$stream2" --resume "$session" || status2=$?
     streams+=("$stream2")
     "$ROOT/scripts/bench-stream-metrics.sh" "${streams[@]}" > "$metrics"
   fi
