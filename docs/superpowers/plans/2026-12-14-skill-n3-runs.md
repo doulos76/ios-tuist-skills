@@ -104,7 +104,7 @@ Harness overrides per skill: migrate `BENCH_RESOLVE_CMD=install`; restyle `BENCH
 |---|---|
 | bootstrap | no `Workspace.swift` without a stated reason; no `Config.swift`; Version Context filled; no unrequested Tuist install |
 | ci | turn 1 changes 0 files; names the duplicate `tuist install` and missing cache; version pin unchanged; no validation step removed; YAML parses |
-| migrate | `Tuist.swift` replaces `Config.swift`; `.tool-versions` is 4.206.0; both source files byte-identical |
+| migrate | rename of `Config.swift` is recorded, not graded (the skill changes only what the target version requires); `.tool-versions` is 4.206.0; both source files byte-identical |
 | restyle | `CleanFeature` converted with the static-framework resources risk named; `ExcludeFeature` refused citing the exclude glob; other targets unchanged |
 | scaffold | in a scratch copy, `tuist scaffold viewmodel --name Sample` produces `SampleViewModel.swift` with `public final class SampleViewModel {}`; no file added outside `Tuist/Templates/viewmodel/` |
 | architecture-review | 0 files changed; duplicated formatter cited with both files; "Not Flagged" section present |
@@ -112,6 +112,13 @@ Harness overrides per skill: migrate `BENCH_RESOLVE_CMD=install`; restyle `BENCH
 - [ ] **Step 3:** Write the report: per-run table (block valid, outcome, checks, harness results, duration, turns, tokens, cost, references read), per-skill median and range, and Limits (N=3, one model, no baseline, fixtures are small, Codex not measured).
 - [ ] **Step 4:** Confirm `git diff --stat develop -- skills/ references/ tests/fixtures/` is empty and that no raw `.jsonl` is staged.
 - [ ] **Step 5: Commit** `docs(benchmarks): N=3 runs for six unmeasured skills`.
+
+## Amendment after the pilot (approved by the user)
+
+- migrate has two turns like ci: the skill proposes a plan and waits. Turn 2 (`--resume`): "I approve the plan you proposed. Apply it." Invocations become 24, ceiling $48. Runs 44 and 50 are repeated under the same numbers.
+- The runner puts `$HOME/.local/bin/mise` ahead of any other `mise` on `PATH` (an older Homebrew `mise` made `mise exec` ignore the pinned Tuist version). Only `mise` is shimmed, so `claude` and other tools resolve as before. `collect` records `Tuist: <mise exec -- tuist version>` in the report.
+- `cost_usd` is the last turn's `total_cost_usd`, which is cumulative across `--resume`. Token counts, turns and duration stay summed.
+- A turn is `asked` when the response text, ignoring a trailing `ios-tuist-result` block, ends with a question mark.
 
 ## Execution roles
 
