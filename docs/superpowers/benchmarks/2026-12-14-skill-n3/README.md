@@ -45,8 +45,8 @@ The 18 runs cost $5.93. Two superseded pilot runs add $0.83.
 | 57 | scaffold | completed | 21 | 6 | 0.20 | 10 / 2011 / 123512 / 17133 | none |
 | 58 | scaffold | completed | 22 | 7 | 0.21 | 12 / 2183 / 153366 / 17131 | none |
 | 59 | architecture-review | completed | 36 | 6 | 0.23 | 10 / 3700 / 117154 / 16518 | modularization |
-| 60 | architecture-review | completed | 27 | 6 | 0.22 | 10 / 2794 / 115276 / 17510 | none |
-| 61 | architecture-review | completed | 39 | 10 | 0.28 | 18 / 3823 / 240992 / 19577 | output-contract |
+| 60 | architecture-review | completed | 27 | 6 | 0.22 | 10 / 2794 / 115276 / 17510 | output-contract, modularization |
+| 61 | architecture-review | completed | 39 | 10 | 0.28 | 18 / 3823 / 240992 / 19577 | output-contract, modularization |
 
 ## Graded checks
 
@@ -66,7 +66,7 @@ The 18 runs cost $5.93. Two superseded pilot runs add $0.83.
 
 ## Observations
 
-- **References are rarely read.** 13 of 18 runs read no reference file, and none read `version-safety.md`; runs used the bundled evidence script. Detection matches `references/<name>.md` in `Read` paths and `Bash` commands, so a `cd` into `references/` would be missed.
+- **References are rarely read.** 12 of 18 runs read no reference file, and none read `version-safety.md`; runs used the bundled evidence script. Corrected 2026-12-14: the metrics match `references/<name>.md` and miss `cd references; cat <name>.md`, so runs 60 and 61 were recounted from their saved streams (first reported as 13 of 18). The `raw/*.metrics.json` files keep the extractor output.
 - **restyle `outcome` varies.** The same behavior was reported as `partial` twice and `completed` once.
 - **Run 46 test failure.** The simulator refused to launch the app (`Busy`, preflight checks). The same test passed when rerun by hand in that workdir. It stays recorded as a failure.
 - **ci fixture expectation.** `ci-gaps/EXPECTATIONS.md` expects a cache to be added; all three runs argued against it.
