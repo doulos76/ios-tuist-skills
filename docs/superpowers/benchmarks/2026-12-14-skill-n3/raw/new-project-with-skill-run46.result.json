@@ -1,0 +1,46 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-bootstrap",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": "tuist version",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Tuist.swift",
+    "Project.swift",
+    ".gitignore",
+    "App/Sources/SampleApp.swift",
+    "App/Tests/SampleAppTests.swift",
+    "HomeFeature/Sources/HomeView.swift",
+    "HomeFeature/Tests/HomeFeatureTests.swift"
+  ],
+  "dependency_edges_added": [
+    {
+      "from": "SampleApp",
+      "to": "HomeFeature",
+      "usage": "App/Sources/SampleApp.swift:1"
+    },
+    {
+      "from": "SampleAppTests",
+      "to": "SampleApp",
+      "usage": "App/Tests/SampleAppTests.swift:2"
+    },
+    {
+      "from": "HomeFeatureTests",
+      "to": "HomeFeature",
+      "usage": "HomeFeature/Tests/HomeFeatureTests.swift:2"
+    }
+  ],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "tuist generate exit code not captured (success inferred from \"✔ Success\" output)"
+  ]
+}

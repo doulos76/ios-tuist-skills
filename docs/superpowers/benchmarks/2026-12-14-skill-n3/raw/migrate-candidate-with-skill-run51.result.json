@@ -1,0 +1,27 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-migrate",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    ".tool-versions",
+    "Project.swift",
+    "Tuist/Config.swift",
+    "Tuist.swift"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "Tuist v3->v4 migration guide and intermediate release notes not read (WebFetch permission denied); breaking changes derived from compiling the manifests under 4.206.0"
+  ]
+}
