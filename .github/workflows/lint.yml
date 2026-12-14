@@ -73,6 +73,10 @@ jobs:
           test -z "$(git status --porcelain --untracked-files=all -- skills)"
       - name: Skill links stay inside each skill
         run: ./scripts/check-skill-links.sh
+      - name: Skill map is up to date
+        run: |
+          ./scripts/gen-skill-graph.sh --check README.md
+          ./tests/skills/test-gen-skill-graph.sh
       - name: Self-containment tests
         run: |
           ./tests/skills/test-sync-skill-resources.sh
