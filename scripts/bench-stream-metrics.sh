@@ -3,6 +3,38 @@
 set -euo pipefail
 [ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "Usage: $0 <run.jsonl> [<turn2.jsonl>]" >&2; exit 2; }
 ruby -rjson -rshellwords -e '
+  def command_segments(command)
+    segments = []
+    segment = +""
+    quote = nil
+    escaped = false
+    i = 0
+    while i < command.length
+      char = command[i]
+      if escaped
+        segment << char
+        escaped = false
+      elsif char == "\\"
+        segment << char
+        escaped = true
+      elsif quote
+        segment << char
+        quote = nil if char == quote
+      elsif char == "\x27" || char == "\""
+        segment << char
+        quote = char
+      elsif char == ";" || char == "\n" || char == "|" || command[i, 2] == "&&"
+        segments << segment
+        segment = +""
+        i += 1 if command[i, 2] == "&&" || command[i, 2] == "||"
+      else
+        segment << char
+      end
+      i += 1
+    end
+    segments << segment
+  end
+
   metrics = {"skill"=>"none", "references_read"=>[], "num_turns"=>0, "duration_ms"=>0,
              "cost_usd"=>0, "input_tokens"=>0, "output_tokens"=>0,
              "cache_read_tokens"=>0, "cache_creation_tokens"=>0,
@@ -26,7 +58,7 @@ ruby -rjson -rshellwords -e '
             metrics["references_read"].concat(text.to_s.scan(%r{(?:^|[\s/"\x27])references/([^\s/"\x27;|&<>]+\.md)}).flatten)
             if block["name"] == "Bash"
               in_references = false
-              text.to_s.split(/;|&&|\|\||\||\n/).each do |segment|
+              command_segments(text.to_s).each do |segment|
                 begin
                   tokens = Shellwords.split(segment)
                 rescue ArgumentError

@@ -34,6 +34,11 @@ ruby -rjson -ropen3 -e '
   abort "cd fixture row count" unless rows.size == wants.size
   rows.each_with_index { |event, i| check.call(event, wants[i], "cd row #{i + 1}") }
   [
+    ["cd /x/skills/ios-tuist-restyle/references; grep -n -i -A12 \"minimum version\\|static framework resources\" tuist-known-issues.md | head -40", %w[tuist-known-issues.md]],
+    ["cd /x/references; grep \x27a;b\x27 k.md", %w[k.md]],
+    ["cd /x/references; echo \"a && b\"; cd /y; cat no.md", []],
+    ["cd /x/references; grep a\\;b escaped.md", %w[escaped.md]],
+    ["cd /x/references; grep \"a\\\";b\" escaped-quote.md", %w[escaped-quote.md]],
     ["cd /x/notreferences; cat nope.md", []],
     ["cd \"/x/with spaces/references\"; cat \"quoted.md\"", %w[quoted.md]],
     ["cd \x27/x/with spaces/references\x27; cat single.md", %w[single.md]],
