@@ -1,0 +1,22 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-restyle",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Project.swift"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": []
+}

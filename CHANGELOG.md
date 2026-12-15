@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- `ios-tuist-restyle` now specifies `partial` for mixed conversion and refusal,
+  listing each refused target in both Unverified Items and `unverified`. All
+  converted and validated targets remain `completed`; all refused remain `refused`
+  with `files_changed: []`. The example and workflow diagram follow the same rule.
+
 ## [0.9.6] - 2026-12-14
 
 Documentation and tooling only; `skills/` and `references/` are unchanged.

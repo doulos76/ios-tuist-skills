@@ -20,6 +20,5 @@ Each workflow summarizes the skill's prerequisites, decisions, validation, and r
 - Align the `ios-tuist-test-target` description with the format used by the other skills and rerun routing evaluation after any change.
 - Evaluate a quick path through the shared version-safety reference.
 - Use the measurements to identify which large skill bodies to shorten.
-- Make the restyle `outcome` rule unambiguous for a partly refused request ([N=3 runs](../superpowers/benchmarks/2026-12-14-skill-n3/README.md): 2 `partial`, 1 `completed`).
 - Decide whether `ci-gaps/EXPECTATIONS.md` should still expect a cache for a project without external dependencies.
 - Evaluate Codex-specific skill metadata after verifying its support and schema.

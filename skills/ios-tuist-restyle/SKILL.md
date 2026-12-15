@@ -15,7 +15,7 @@ description: >
 Convert only targets the user explicitly names. Evaluate each named
 target's safety checklist independently — one target's refusal never
 blocks another named target's conversion. A refusal is a complete, valid
-outcome, never a partial or best-effort conversion.
+outcome, never a partial or best-effort conversion of that target.
 
 ## Purpose
 
@@ -285,6 +285,9 @@ Validation:
 - FeatureA's existing tests passed
 - SharedUI's generated output unchanged (not touched)
 
+Unverified Items:
+- SharedUI not converted: exclude pattern Sources/Preview/**
+
 Risks / Follow-up:
 - SharedUI could be converted later if its Preview sources are moved
   out of the excluded path first, or if Tuist adds a buildableFolders
@@ -300,7 +303,20 @@ with `skill: ios-tuist-restyle`. The block repeats facts from the sections above
 tools; it never replaces them and never adds a claim they do not support.
 
 Use only the keys shown below. Allowed `outcome` values: `completed`,
-`refused`, `blocked`, `partial`. Each `validation` step (`generate`, `build`,
+`refused`, `blocked`, `partial`.
+
+Choose `outcome` from the per-target results:
+
+- every named target converted and validated: `completed`
+- every named target refused, or no target named: `refused`, with
+  `files_changed: []`
+- at least one converted and at least one refused: `partial`, with one
+  `unverified` item per refused target (`<target> not converted: <reason>`),
+  also listed under Unverified Items
+
+Blocked and failed-validation cases follow the output contract.
+
+Each `validation` step (`generate`, `build`,
 `test`) allows `pass`, `fail`, `not-run`. List items must be valid YAML;
 use braced flow mappings for edges.
 
@@ -309,7 +325,7 @@ refused; use actual version evidence):
 
 ```ios-tuist-result
 skill: ios-tuist-restyle
-outcome: completed
+outcome: partial
 version_evidence:
   effective: 4.206.0
   source: .tool-versions
@@ -319,5 +335,5 @@ files_changed: [Project.swift]
 dependency_edges_added: []
 dependency_edges_removed: []
 validation: {generate: pass, build: pass, test: pass}
-unverified: []
+unverified: ["SharedUI not converted: exclude pattern Sources/Preview/**"]
 ```

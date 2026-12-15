@@ -35,7 +35,11 @@ flowchart TD
     Converted -->|No| RefuseNone["outcome: refused<br/>Report each target's decision"]
     Converted -->|Yes| Validate["6. Validation<br/>Generate for converted and dependent targets<br/>Build and test converted targets<br/>Compare file membership and other targets' generated output"]
     Validate -->|Failure or unavailable check| Incomplete["outcome: partial or blocked<br/>Report command evidence and unverified items"]
-    Validate -->|Checks passed| Output
+    Validate -->|Checks passed| Mixed{"Was any named target refused?"}
+    Mixed -->|Yes| Partial["outcome: partial<br/>List each refused target under Unverified Items and in unverified"]
+    Mixed -->|No| Completed["outcome: completed<br/>Every named target converted and validated"]
+    Partial --> Output
+    Completed --> Output
     Blocked --> Output
     Refused --> Output
     RefuseAll --> Output
@@ -44,4 +48,4 @@ flowchart TD
     Output["Output Contract<br/>Per-target decisions and exactly one ios-tuist-result"]
 ```
 
-The documented version floor is 4.62.0. Report any static-resource residual risk even when release-note review finds no regression. A mixed conversion and refusal can be a completed run when the applicable checks pass. [Known Issues](../../skills/ios-tuist-restyle/references/tuist-known-issues.md#buildablefolders-minimum-version) · [Output Contract](../../skills/ios-tuist-restyle/SKILL.md#output-contract)
+The documented version floor is 4.62.0. Report any static-resource residual risk even when release-note review finds no regression. A mixed conversion and refusal has `outcome: partial`; list each refused target under Unverified Items and in `unverified`. If every named target is converted and validated, use `completed`. If every named target is refused, use `refused` with `files_changed: []`. [Known Issues](../../skills/ios-tuist-restyle/references/tuist-known-issues.md#buildablefolders-minimum-version) · [Output Contract](../../skills/ios-tuist-restyle/SKILL.md#output-contract)
