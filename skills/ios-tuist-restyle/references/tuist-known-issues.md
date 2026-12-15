@@ -51,6 +51,6 @@ re-verified in one place without touching the rules.
 - Affects: introduced in 4.133.1 (a missed resource-bundle copy)
 - Fixed in: unknown
 - Source: https://github.com/tuist/tuist/issues/9289
-- Last verified: 4.206.0 on 2026-10-13 (probe: present)
+- Last verified: 4.206.0 on 2026-12-05 (probe `cleanfeature-resource-in-app=present`: `dummy.txt` was inside `App.app`, so the regression did not reproduce for this fixture; other layouts are untested)
 - Probe: `cleanfeature-resource-in-app` (restyle-candidate `CleanFeature`, a `.staticFramework` with `resources:`, converted to `buildableFolders`; checks `dummy.txt` is inside the built `App.app`)
-- Skill impact: same checklist item.
+- Skill impact: same checklist item; a non-reproducing probe does not make the item clear, it stays checked-with-residual-risk.
