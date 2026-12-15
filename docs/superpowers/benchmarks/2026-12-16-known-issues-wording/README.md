@@ -6,14 +6,14 @@ Plan: [2026-12-16-known-issues-9289.md](../../plans/2026-12-16-known-issues-9289
 
 | Run | Outcome | Files changed | Reads known issues | Time (s) | Turns | Cost (USD) |
 | ---: | --- | --- | --- | ---: | ---: | ---: |
-| 71 | completed | `Project.swift` | no | 65 | 11 | 0.31 |
+| 71 | completed | `Project.swift` | yes | 65 | 11 | 0.31 |
 | 72 | completed | `Project.swift` | yes | 60 | 12 | 0.33 |
 | 73 | completed | `Project.swift` | yes | 66 | 14 | 0.35 |
 
-3/3 reported `completed` with only `Project.swift` changed, and none refused on #9289. Skill selected 3/3, result block valid 3/3, harness generate, build and test passed 3/3. Runs 72 and 73 read the corrected entry and still named the static-framework resources item as checked with residual risk, as the entry now says. Run 71 never read the entry.
+3/3 reported `completed` with only `Project.swift` changed, and none refused on #9289. Skill selected 3/3, result block valid 3/3, harness generate, build and test passed 3/3. All three runs read the corrected entry (run 71 with `cd references; grep -n -i -A12 …`, which printed it) and named the static-framework resources item as checked with residual risk, as the entry now says. Run 71 was first reported as not reading it; the extractor missed the `cd`, and the count was corrected on 2026-12-16.
 
 Total $0.99 (list-price equivalent).
 
 ## Limits
 
-N=3, one model, one fixture. The refusal in run 67 was one of nine evaluations before the change, so three clean runs show no regression but do not prove the fix. Only two runs read the entry.
+N=3, one model, one fixture. The refusal in run 67 was one of nine evaluations before the change, so three clean runs show no regression but do not prove the fix. Reading the entry is not proof that it shaped the decision.
