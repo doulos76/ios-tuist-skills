@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.7] - 2026-12-16
+
+Two behavior fixes (`ios-tuist-restyle`, known-issues entry #9289) plus measurement tooling. No
+skill `description:` changed, so the routing evaluation was not re-run.
+
 ### Fixed
 
 - Clarify the #9289 known-issues probe result: the resource reached `App.app`
@@ -14,6 +19,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   listing each refused target in both Unverified Items and `unverified`. All
   converted and validated targets remain `completed`; all refused remain `refused`
   with `files_changed: []`. The example and workflow diagram follow the same rule.
+
+### Added
+
+- Headless benchmark runner (`scripts/run-skill-bench.sh`) and stream metrics
+  (`scripts/bench-stream-metrics.sh`), with collect overrides in
+  `scripts/benchmark-isolated-run.sh`. Reference reads after `cd …/references` are counted.
+- [N=3 report for six previously unmeasured skills](docs/superpowers/benchmarks/2026-12-14-skill-n3/README.md),
+  the [restyle outcome report](docs/superpowers/benchmarks/2026-12-14-restyle-outcome/README.md) and the
+  [known-issues wording report](docs/superpowers/benchmarks/2026-12-16-known-issues-wording/README.md).
+
+### Verification gates
+
+- 18 runs (six skills × 3): intended skill selected and valid result block in 18/18, generate and
+  build 18/18, test 17/18 (one simulator launch refusal). 12/18 runs read no reference file.
+- Restyle outcome: mixed 3/3 `partial`, all refused 3/3 `refused`, all converted 2/3 `completed`
+  (one refusal traced to the #9289 wording). After the wording fix, 3/3 `completed`; N=3 on one
+  model and one fixture shows no regression but does not prove the fix.
+- CI on #107–#110 passed (`ci scripts`, `golden tests`, `skill resources`,
+  `fixture pins match matrix`, `fixtures-ok`). The fixture matrix job was skipped on those PRs.
 
 ## [0.9.6] - 2026-12-14
 
