@@ -18,6 +18,49 @@ ruby -rjson -e '
   end
 ' "$T/metrics.json"
 echo 'ok   - selected skill, references, cumulative cost and summed usage'
+# Each command is scanned independently; these are named/accessed files, not proof of understanding.
+ruby -rjson -ropen3 -e '
+  metrics, fixture, scratch = ARGV
+  check = lambda do |event, want, label|
+    path = File.join(scratch, "references.jsonl")
+    File.write(path, event + "\n")
+    output, status = Open3.capture2(metrics, path)
+    abort "#{label}: extractor exit #{status.exitstatus}" unless status.success?
+    got = JSON.parse(output)["references_read"]
+    abort "#{label}: expected #{want.inspect}, got #{got.inspect}" unless got == want
+  end
+  wants = [%w[a.md b.md], %w[c.md], [], [], ["(all)"], [], %w[f.md]]
+  rows = File.readlines(fixture)
+  abort "cd fixture row count" unless rows.size == wants.size
+  rows.each_with_index { |event, i| check.call(event, wants[i], "cd row #{i + 1}") }
+  [
+    ["cd /x/notreferences; cat nope.md", []],
+    ["cd \"/x/with spaces/references\"; cat \"quoted.md\"", %w[quoted.md]],
+    ["cd \x27/x/with spaces/references\x27; cat single.md", %w[single.md]],
+    ["cd /x/references || cat or.md | cat pipe.md\ncat newline.md", %w[newline.md or.md pipe.md]],
+    ["cd /x/references; cd \"/y/with spaces\"; cat nope.md", []],
+    ["cd /x/references; cat z.md a.md z.md /y/outside.md sub/nested.md", %w[a.md z.md]]
+  ].each do |command, want|
+    event = JSON.generate({"type"=>"assistant", "message"=>{"content"=>[
+      {"type"=>"tool_use", "name"=>"Bash", "input"=>{"command"=>command}}
+    ]}})
+    check.call(event, want, command)
+  end
+  # State must reset between Bash calls, even within a single assistant event.
+  blocks = ["cd /x/references; cat first.md", "cat leaked.md"].map do |command|
+    {"type"=>"tool_use", "name"=>"Bash", "input"=>{"command"=>command}}
+  end
+  # Grep, Glob and subagent reads remain outside this metric.
+  %w[Grep Glob Agent].each do |name|
+    blocks << {"type"=>"tool_use", "name"=>name, "input"=>{
+      "path"=>"/x/references/ignored.md", "pattern"=>"references/ignored.md",
+      "prompt"=>"Read /x/references/ignored.md"
+    }}
+  end
+  check.call(JSON.generate({"type"=>"assistant", "message"=>{"content"=>blocks}}),
+             %w[first.md], "Bash scope and excluded tools")
+' "$METRICS" "$ROOT/tests/harness/fixtures/stream-cd-references.jsonl" "$T"
+echo 'ok   - references named after cd, directory resets and excluded tools'
 printf '%s\n' '{"type":"result","subtype":"error_max_budget_usd","session_id":"capped","usage":{}}' > "$T/none.jsonl"
 "$METRICS" "$T/none.jsonl" > "$T/metrics.json"
 ruby -rjson -e '

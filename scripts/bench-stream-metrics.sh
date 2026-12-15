@@ -2,7 +2,7 @@
 # Summarize Claude stream-json without counting assistant usage again on top of result totals.
 set -euo pipefail
 [ "$#" -ge 1 ] && [ "$#" -le 2 ] || { echo "Usage: $0 <run.jsonl> [<turn2.jsonl>]" >&2; exit 2; }
-ruby -rjson -e '
+ruby -rjson -rshellwords -e '
   metrics = {"skill"=>"none", "references_read"=>[], "num_turns"=>0, "duration_ms"=>0,
              "cost_usd"=>0, "input_tokens"=>0, "output_tokens"=>0,
              "cache_read_tokens"=>0, "cache_creation_tokens"=>0,
@@ -24,6 +24,24 @@ ruby -rjson -e '
           when "Read", "Bash"
             text = block["name"] == "Read" ? input["file_path"] : input["command"]
             metrics["references_read"].concat(text.to_s.scan(%r{(?:^|[\s/"\x27])references/([^\s/"\x27;|&<>]+\.md)}).flatten)
+            if block["name"] == "Bash"
+              in_references = false
+              text.to_s.split(/;|&&|\|\||\||\n/).each do |segment|
+                begin
+                  tokens = Shellwords.split(segment)
+                rescue ArgumentError
+                  next # An incomplete quoted segment cannot supply reliable tokens.
+                end
+                if tokens.first == "cd"
+                  in_references = tokens[1] && File.basename(tokens[1]) == "references"
+                elsif in_references
+                  tokens.each do |token|
+                    next unless token.match?(%r{\A[^\s/]+\.md\z})
+                    metrics["references_read"] << (token == "*.md" ? "(all)" : token)
+                  end
+                end
+              end
+            end
           end
         end
       end
