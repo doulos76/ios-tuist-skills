@@ -30,6 +30,10 @@ jobs:
         run: ./tests/harness/test-prep-excludes-expectations.sh
       - name: Benchmark prep --agent
         run: ./tests/harness/test-prep-agent.sh
+      - name: Benchmark collect overrides
+        run: ./tests/harness/test-collect-overrides.sh
+      - name: Benchmark stream metrics and runner
+        run: ./tests/harness/test-bench-stream-metrics.sh
       - name: Routing cases schema
         run: ./scripts/check-routing-cases.sh
       - name: Routing eval unit tests

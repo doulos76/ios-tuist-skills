@@ -1,0 +1,24 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-restyle",
+  "outcome": "partial",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    "Project.swift"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "Tuist release notes for static-framework resource regressions between 4.128.2 and 4.206.0 (direct build probe used instead)"
+  ]
+}

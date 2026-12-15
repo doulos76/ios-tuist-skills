@@ -1,0 +1,22 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-restyle",
+  "outcome": "refused",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "not-run",
+    "build": "not-run",
+    "test": "not-run"
+  },
+  "unverified": [
+    "ExcludeFeature not converted: exclude pattern ExcludeFeature/Sources/Preview/**"
+  ]
+}

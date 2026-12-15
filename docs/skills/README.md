@@ -20,5 +20,5 @@ Each workflow summarizes the skill's prerequisites, decisions, validation, and r
 - Align the `ios-tuist-test-target` description with the format used by the other skills and rerun routing evaluation after any change.
 - Evaluate a quick path through the shared version-safety reference.
 - Use the measurements to identify which large skill bodies to shorten.
-- Run three executions each (N=3) for bootstrap, CI, migrate, restyle, scaffold, and architecture review.
+- Decide whether `ci-gaps/EXPECTATIONS.md` should still expect a cache for a project without external dependencies.
 - Evaluate Codex-specific skill metadata after verifying its support and schema.

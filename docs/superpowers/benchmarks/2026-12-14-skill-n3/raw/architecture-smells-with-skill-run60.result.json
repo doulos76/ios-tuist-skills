@@ -1,0 +1,25 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-architecture-review",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "not-run",
+    "build": "not-run",
+    "test": "not-run"
+  },
+  "unverified": [
+    "tuist graph not executed; graph derived from direct Project.swift inspection (all 6 targets).",
+    "Resource ownership not applicable (no resources present in any target).",
+    "No generate/build/test run (review makes no changes).",
+    "Ownership/team metadata not present in repo (no CODEOWNERS); ownership boundary assessed from code only."
+  ]
+}

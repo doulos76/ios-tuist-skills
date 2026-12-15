@@ -8,6 +8,7 @@ usage() {
   echo "Usage: $0 prep <fixture> <baseline|with-skill> <run-N> [--plugin-dir DIR] [--agent claude|codex]" >&2
   echo "       $0 collect <fixture> <baseline|with-skill> <run-N>" >&2
   echo "Run number: N or run-N (positive integer). collect requires BENCH_DIR=<date>-<name>." >&2
+  echo "Collect overrides: BENCH_WORKSPACE, BENCH_SCHEME (default App), BENCH_TEST_SCHEMES, BENCH_RESOLVE_CMD." >&2
   echo "Optional for collect: BENCH_TRANSCRIPT=<saved final response> parses its ios-tuist-result block." >&2
   echo "--agent codex with-skill copies the plugin's skills into <workdir>/.agents/skills (Codex project skills)." >&2
   exit 2
@@ -141,6 +142,16 @@ MATRIX_TSV="$(ruby -rjson -e '
     ].join("\t")
   end
 ' "$MATRIX_FILE" "$fixture")" || exit 1
+workspace=
+resolve_cmd=
+test_schemes=
+if [ -n "$MATRIX_TSV" ]; then
+  IFS=$'\t' read -r fixture tuist_version workspace resolve_cmd test_schemes <<< "$MATRIX_TSV"
+fi
+workspace="${BENCH_WORKSPACE-$workspace}"
+resolve_cmd="${BENCH_RESOLVE_CMD-$resolve_cmd}"
+test_schemes="${BENCH_TEST_SCHEMES-$test_schemes}"
+build_scheme="${BENCH_SCHEME:-App}"
 OUTPUT_DIR="$REPO_ROOT/docs/superpowers/benchmarks/$BENCH_DIR/raw"
 mkdir -p "$OUTPUT_DIR" || exit 1
 REPORT="$OUTPUT_DIR/$fixture-$condition-run$run.md"
@@ -164,6 +175,7 @@ changed_filtered=unknown
     echo "Claude: $(claude --version 2>&1)"
   fi
   echo "Model: ${BENCH_MODEL:-unrecorded}"
+  echo "Tuist: $(mise exec -- tuist version 2>&1)"
   echo "Workdir: $WORKDIR"
   if [ "$condition" = baseline ]; then
     echo 'Plugin repo: none (baseline)'
@@ -187,8 +199,7 @@ changed_filtered=unknown
   diff "$WORKDIR/../edges-before.txt" "$WORKDIR/../edges-after.txt"
   edge_status="$?"
   [ "$edge_status" -le 1 ] || exit 1
-  if [ -n "$MATRIX_TSV" ]; then
-    IFS=$'\t' read -r fixture tuist_version workspace resolve_cmd test_schemes <<< "$MATRIX_TSV"
+  if [ -n "$resolve_cmd" ]; then
     echo "--- mise exec -- tuist $resolve_cmd ---"
     resolve=fail
     if mise exec -- tuist "$resolve_cmd"; then
@@ -205,9 +216,9 @@ changed_filtered=unknown
     mise exec -- tuist generate --no-open
   }; then
     generate=pass
-    if [ -n "$MATRIX_TSV" ]; then
-      echo '--- xcodebuild build (scheme App) ---'
-      xcodebuild -workspace "$workspace.xcworkspace" -scheme App \
+    if [ -n "$workspace" ]; then
+      echo "--- xcodebuild build (scheme $build_scheme) ---"
+      xcodebuild -workspace "$workspace.xcworkspace" -scheme "$build_scheme" \
         -destination 'generic/platform=iOS Simulator' build \
         | tail -20
       if [ "${PIPESTATUS[0]}" -eq 0 ]; then

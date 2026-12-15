@@ -23,6 +23,9 @@ entries.each do |e|
   missing = fields.reject { |f| e.include?("\n#{f}") }
   report.(missing.empty?, "entry '#{title}' has all fields#{missing.empty? ? '' : " (missing #{missing.join(', ')})"}")
 end
+report.(text.lines.grep(/^- Last verified:/).none? { |line| line.match?(/\(probe: (present|absent)\)/) }, "Last verified lines have no ambiguous bare probe result")
+resource_entry = entries.find { |e| e.include?("https://github.com/tuist/tuist/issues/9289") }
+report.(resource_entry&.lines&.find { |line| line.start_with?("- Last verified:") }&.include?("did not reproduce"), "#9289 Last verified states the regression did not reproduce")
 slug = ->(h) { h.downcase.gsub(/[^a-z0-9 \-]/, "").tr(" ", "-") }
 anchors = text.scan(/^### (.+)$/).flatten.map { |h| slug.(h.strip) }
 

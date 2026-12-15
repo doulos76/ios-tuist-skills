@@ -55,6 +55,19 @@ for skill_file in "$REPO_ROOT"/skills/*/SKILL.md; do
   fi
 done
 
+# A mixed conversion/refusal must expose the unconverted target to consumers.
+out="$("$PARSE" "$REPO_ROOT/skills/ios-tuist-restyle/SKILL.md")"
+status=$?
+if [ "$status" -eq 0 ] && printf '%s' "$out" | ruby -rjson -e '
+  h = JSON.parse(STDIN.read)
+  exit(h["outcome"] == "partial" && h["unverified"].any? { |item| item.start_with?("SharedUI") } ? 0 : 1)
+'; then
+  echo "ok   - restyle mixed result is partial and names SharedUI in unverified"
+else
+  echo "FAIL - restyle mixed result must be partial and name SharedUI in unverified"
+  failures=$((failures + 1))
+fi
+
 # Generate usage samples from the otherwise-valid module result. Invalid values
 # must identify the offending value on stderr and leave stdout empty.
 # expect_usage <name> <YAML value> <exit code> <JSON value or bad-value text>
