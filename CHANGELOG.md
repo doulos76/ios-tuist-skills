@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Clarify the #9289 known-issues probe result: the resource reached `App.app`
+  in the tested fixture; the checklist item stays checked-with-residual-risk.
 - `ios-tuist-restyle` now specifies `partial` for mixed conversion and refusal,
   listing each refused target in both Unverified Items and `unverified`. All
   converted and validated targets remain `completed`; all refused remain `refused`

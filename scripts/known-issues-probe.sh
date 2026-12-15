@@ -54,6 +54,7 @@ fi
 if build_app "$WORK/converted"; then
   echo "cleanfeature-buildablefolders-build=pass"
   app="$WORK/converted/dd/Build/Products/Debug-iphonesimulator/App.app"
+  # present means the resource reached the app (no regression).
   if [ -n "$(find "$app" -name dummy.txt -print -quit 2>/dev/null)" ]; then
     echo "cleanfeature-resource-in-app=present"
   else
