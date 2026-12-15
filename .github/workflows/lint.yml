@@ -34,6 +34,8 @@ jobs:
         run: ./tests/harness/test-collect-overrides.sh
       - name: Benchmark stream metrics and runner
         run: ./tests/harness/test-bench-stream-metrics.sh
+      - name: Benchmark size versus usage report tests
+        run: ./tests/harness/test-bench-size-vs-usage.sh
       - name: Routing cases schema
         run: ./scripts/check-routing-cases.sh
       - name: Routing eval unit tests

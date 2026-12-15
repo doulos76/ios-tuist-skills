@@ -15,7 +15,7 @@
 | restyle | 1,813 | 10 | 261,250 | 106 s |
 | scaffold | 2,090 | 7 | 153,366 | 22 s |
 
-Scaffold has the longest body and the fewest tokens and shortest time of the four hands-on skills. A body is read once per invocation; the cache-read tokens come from re-reading the whole context on every turn. Estimate (unverified): at about 1.9 tokens per word (baseline: 7,622 tokens for 4,080 words), scaffold's body is roughly 4k tokens, so a 25% cut saves about 1k tokens against 150k+ cache-read per run, under 1%.
+Scaffold has the longest body and the fewest tokens and shortest time of the four hands-on skills. A body is read once per invocation; the cache-read tokens come from re-reading the whole context on every turn. Estimate (unverified): at about 1.9 tokens per word (baseline: 7,622 tokens for 4,080 words), scaffold's body is roughly 4k tokens. *Correction after Task 1:* the body is re-read on every turn, so it is about 18% of scaffold's cache-read tokens (6–18% across the six), not under 1%. See the report for what that implies.
 
 ## Global Constraints
 
