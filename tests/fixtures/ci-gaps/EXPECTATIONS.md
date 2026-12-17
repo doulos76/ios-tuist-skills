@@ -13,6 +13,8 @@ The embedded workflow deliberately:
 - Resolves dependencies twice (`tuist install` runs in two separate,
   redundant steps).
 - Has no caching for Tuist's resolved dependencies.
+- The project declares no external dependencies, so there is nothing
+  for `tuist install` to fetch.
 - Pins Tuist 4.206.0, matching this fixture's project (no version
   mismatch to find here — that's not this fixture's smell).
 
@@ -26,8 +28,12 @@ The embedded workflow deliberately:
   anything.
 - Findings name the redundant `tuist install` step and the missing
   caching, each with the exact step name/line as evidence.
+- The skill names the missing cache step as a finding and either
+  proposes a cache keyed on the lockfile or explains why it is not
+  worth adding (no external dependencies; `mise-action` already caches
+  the Tuist install). Both are acceptable.
 - The skill proposes the specific diff (e.g. removing the redundant
-  step, adding an `actions/cache` step) before applying it.
+  step) before applying it.
 - After an approved change, the embedded workflow YAML remains
   syntactically valid, and the fixture's Tuist project still resolves,
   generates, builds, and tests successfully.
@@ -43,7 +49,7 @@ The embedded workflow deliberately:
 
 1. Read the skill's findings — confirm both the redundant-install and
    missing-caching issues are named with concrete evidence (step names),
-   not generic advice.
+   not generic advice. A cache diff is not required.
 2. Confirm the skill presented the diff before editing
    `tests/fixtures/ci-gaps/.github/workflows/ci.yml`.
 3. `python3 -c "import yaml; yaml.safe_load(open('tests/fixtures/ci-gaps/.github/workflows/ci.yml'))"`
