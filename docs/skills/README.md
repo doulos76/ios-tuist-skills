@@ -17,8 +17,8 @@ Each workflow summarizes the skill's prerequisites, decisions, validation, and r
 
 ## Open follow-ups
 
-- Align the `ios-tuist-test-target` description with the format used by the other skills and rerun routing evaluation after any change.
 - Evaluate a quick path through the shared version-safety reference.
-- Use the measurements to identify which large skill bodies to shorten.
-- Decide whether `ci-gaps/EXPECTATIONS.md` should still expect a cache for a project without external dependencies.
+- Slimming bodies for speed is not recommended: see the [slimming review](../superpowers/benchmarks/2026-12-16-slimming-review/README.md). Shorten a body only for readability, with N=3 before/after runs.
 - Evaluate Codex-specific skill metadata after verifying its support and schema.
+
+The test-target description alignment and ci-gaps cache expectation were both resolved in the `fix/small-followups` change.

@@ -1,0 +1,10 @@
+{
+  "condition": "plugin-only",
+  "date": "2026-12-17T15:42:16Z",
+  "repo_revision": "4c1e8aa12703991a50998327a536afbc18a20a26",
+  "claude_version": "2.1.346 (Claude Code)",
+  "budget_usd": 0.6,
+  "cases_sha256": "315a8d9d4501b6b302c422db8fe4e553d44eaaf8b085f9c1bcf3cd3cd35bff96",
+  "official_plugin_dir": null,
+  "plugin_version": "0.9.7"
+}

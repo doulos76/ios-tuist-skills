@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.9.8] - 2026-12-18
+
+One `description:` format fix (`ios-tuist-test-target`), a fixture expectation fix and one
+report-only script. The routing evaluation was re-run because a `description:` changed.
+
+### Changed
+
+- `ios-tuist-test-target` description now reads `Use when … . Not for …` like the other nine
+  skills (`; not for` became `. Not for`). The wording is otherwise unchanged.
+
+### Fixed
+
+- `tests/fixtures/ci-gaps/EXPECTATIONS.md` accepts either a cache proposal or a reasoned decision
+  not to add one: the fixture declares no external dependencies, so `tuist install` has nothing to cache.
+
+### Added
+
+- `scripts/bench-size-vs-usage.sh` (report only) and the
+  [slimming review](docs/superpowers/benchmarks/2026-12-16-slimming-review/README.md): a skill body is
+  6–18% of the cache-read tokens of a run (an upper bound), and time and cost follow the number of
+  turns, not body length. Shortening bodies for speed is not recommended.
+
+### Verification gates
+
+- Routing evaluation, `plugin-only` on `claude-opus-5-5` (Claude Code 2.1.346): 45/45, 0 forbidden-skill
+  violations, 0 `eof` rows; [comparison](docs/superpowers/benchmarks/2026-12-18-routing/COMPARISON.md).
+  N=1 per case: shows no regression, not an improvement.
+- CI on #113 and #114 passed (`ci scripts`, `golden tests`, `skill resources`,
+  `fixture pins match matrix`, `fixtures-ok`); the `ci-gaps` fixture job ran on #114.
+
 ## [0.9.7] - 2026-12-16
 
 Two behavior fixes (`ios-tuist-restyle`, known-issues entry #9289) plus measurement tooling. No

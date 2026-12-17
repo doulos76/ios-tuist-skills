@@ -7,7 +7,7 @@ repository conventions; generate compatible manifests; and verify
 meaningful changes with generate, build, and test commands instead of
 silently assuming the latest syntax.
 
-Current release: **0.9.7** (2026-12-16). See [CHANGELOG.md](CHANGELOG.md) and
+Current release: **0.9.8** (2026-12-18). See [CHANGELOG.md](CHANGELOG.md) and
 [GitHub Releases](https://github.com/doulos76/ios-tuist-skills/releases).
 
 ## Install the plugin
@@ -388,7 +388,7 @@ violations = 0, (2) accuracy is at most 2 cases below the latest baseline,
 
 Codex is not evaluated: `codex exec --json` (0.160.0) has no skill event to observe.
 
-Baseline: [2026-11-14 plugin-only on claude-opus-5-5](docs/superpowers/benchmarks/2026-11-14-routing/plugin-only/summary.md) — 45/45 (100%), no forbidden-skill violations, Claude Code 2.1.325, budget $0.60/case ([comparison](docs/superpowers/benchmarks/2026-11-14-routing/COMPARISON.md)). Previous (claude-fable-5): [2026-10-31](docs/superpowers/benchmarks/2026-10-31-routing/plugin-only/summary.md), 42/45 ([comparison](docs/superpowers/benchmarks/2026-10-31-routing/COMPARISON.md)); [2026-10-13](docs/superpowers/benchmarks/2026-10-13-routing/plugin-only/summary.md), 42/45.
+Baseline: [2026-12-18 plugin-only on claude-opus-5-5](docs/superpowers/benchmarks/2026-12-18-routing/plugin-only/summary.md) — 45/45 (100%), no forbidden-skill violations, Claude Code 2.1.346, budget $0.60/case ([comparison](docs/superpowers/benchmarks/2026-12-18-routing/COMPARISON.md)). Previous: [2026-11-14](docs/superpowers/benchmarks/2026-11-14-routing/plugin-only/summary.md), 45/45 on claude-opus-5-5, Claude Code 2.1.325 ([comparison](docs/superpowers/benchmarks/2026-11-14-routing/COMPARISON.md)). Earlier (claude-fable-5): [2026-10-31](docs/superpowers/benchmarks/2026-10-31-routing/plugin-only/summary.md), 42/45 ([comparison](docs/superpowers/benchmarks/2026-10-31-routing/COMPARISON.md)); [2026-10-13](docs/superpowers/benchmarks/2026-10-13-routing/plugin-only/summary.md), 42/45.
 
 ## Security
 
