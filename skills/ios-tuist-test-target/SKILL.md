@@ -2,7 +2,7 @@
 name: ios-tuist-test-target
 description: >
   Use when adding a unit, integration, or UI test target to one
-  explicitly named existing target in a Tuist project; not for adding
+  explicitly named existing target in a Tuist project. Not for adding
   test cases to an existing test target, broad scheme audits, or
   project-wide test-target sweeps.
 ---
