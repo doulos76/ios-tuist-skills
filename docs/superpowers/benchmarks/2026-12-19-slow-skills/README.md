@@ -44,6 +44,7 @@ The gap between turn 1 and turn 2 (waiting for the next prompt) is not counted. 
 | Candidate | Where | Expected effect | Cost and risk |
 |---|---|---|---|
 | Add a simulator selection rule to the validation step: pick an available simulator whose runtime is at least the project's deployment target, and pass its UDID | `ios-tuist-ci` and `ios-tuist-migrate` Validation sections (or the shared `references/testing.md`) | Removes the 120 s failed attempt in the runs that hit it (2 of 3 ci runs here) | Changes `skills/`; needs a N=3 before/after run for ci and migrate, and the routing evaluation only if a `description:` changes (it would not) |
+| Tell the agent to find simulators with `xcrun simctl list devices available` and not to look for or open a GUI app | same rule | Reported by the user, not seen in these runs: on Xcode 27 the standalone Simulator.app is replaced by DeviceHub.app, and an agent that searches for Simulator.app can lose time. The streams contain no such search (no `Simulator.app`, `DeviceHub`, `open -a` or `mdfind` in any of the 36 streams), so the effect is unmeasured | One line; must stay valid on Xcode 26 and earlier, where Simulator.app exists. That `simctl` and `xcodebuild` behave the same on both was checked only on this machine (Xcode 27.3) |
 | Run generate, build and test in one command | same place | Fewer turns; run 48 did it | Small; hides which step failed unless the command reports each exit code |
 | Do nothing | | none | The slow path stays at roughly 1 in 2 ci runs on a machine with old runtimes |
 
@@ -52,6 +53,7 @@ The gap between turn 1 and turn 2 (waiting for the next prompt) is not counted. 
 - N=3 per skill, one fixture each, one model, one machine. Two of three ci runs hit the slow path; that frequency is not a rate.
 - Turn gaps are excluded, so totals differ from the `duration_ms` in the earlier README.
 - Timestamps come from message arrival in the stream, not from inside the tools.
+- The DeviceHub observation above comes from the user's own experience, not from these runs; the search for such lookups covered the 36 streams in the local benchmark folder only.
 
 ## Decision
 
