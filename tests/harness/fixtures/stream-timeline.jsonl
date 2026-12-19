@@ -1,0 +1,10 @@
+{"type":"assistant","timestamp":"2026-12-14T10:40:20.000Z","message":{"content":[{"type":"tool_use","id":"tool-skill","name":"Skill","input":{"skill":"example:inspect"}}]}}
+{"type":"user","timestamp":"2026-12-14T10:40:20.500Z","message":{"content":[{"type":"tool_result","tool_use_id":"tool-skill","content":"Ready"}]}}
+{"type":"assistant","timestamp":"2026-12-14T10:40:21.000Z","message":{"content":[{"type":"tool_use","id":"tool-bash","name":"Bash","input":{"command":"printf\tfixture\nignored second line"}}]}}
+{"type":"user","timestamp":"2026-12-14T10:40:23.500Z","message":{"content":[{"type":"tool_result","tool_use_id":"tool-bash","content":"fixture"}]}}
+{"type":"assistant","timestamp":"2026-12-14T10:40:24.500Z","message":{"content":[{"type":"thinking","thinking":"Inspect the fixture."},{"type":"tool_use","id":"tool-read","name":"Read","input":{"file_path":"/example/fixture.txt"}}]}}
+{"type":"user","timestamp":"2026-12-14T10:40:25.000Z","message":{"content":[{"type":"tool_result","tool_use_id":"tool-read","content":"Example"}]}}
+not JSON
+{"type":"system","subtype":"status"}
+{"type":"assistant","timestamp":"2026-12-14T10:40:25.250Z","message":{"content":[{"type":"tool_use","id":"tool-unmatched","name":"Grep","input":{"pattern":"unfinished"}}]}}
+{"type":"assistant","timestamp":"2026-12-14T10:40:26.000Z","message":{"content":[{"type":"text","text":"Finished the example."}]}}
