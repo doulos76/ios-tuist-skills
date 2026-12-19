@@ -60,6 +60,17 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Boot simulator
+        run: |
+          ID="$(xcrun simctl list devices available --json | ruby -rjson -e '
+            devices = JSON.parse(STDIN.read).fetch("devices").values.flatten
+            iphone = devices.find { |device| device["isAvailable"] && device["name"].start_with?("iPhone") }
+            abort "No available iPhone simulator found" unless iphone
+            print iphone.fetch("udid")
+          ')"
+          echo "SIMULATOR_ID=$ID" >> "$GITHUB_ENV"
+          nohup sh -c 'xcrun simctl boot "$1" || true' sh "$ID" > /dev/null 2>&1 &
+
       - name: Install fixture-pinned Tuist
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
@@ -91,12 +102,7 @@ jobs:
         env:
           TEST_SCHEMES: ${{ matrix.test_schemes }}
         run: |
-          SIMULATOR_ID="$(xcrun simctl list devices available --json | ruby -rjson -e '
-            devices = JSON.parse(STDIN.read).fetch("devices").values.flatten
-            iphone = devices.find { |device| device["isAvailable"] && device["name"].start_with?("iPhone") }
-            abort "No available iPhone simulator found" unless iphone
-            print iphone.fetch("udid")
-          ')"
+          xcrun simctl bootstatus "$SIMULATOR_ID" -b
           for scheme in $TEST_SCHEMES; do
             xcodebuild test \
               -workspace "${{ matrix.workspace }}.xcworkspace" \
