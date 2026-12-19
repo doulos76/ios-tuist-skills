@@ -1,0 +1,26 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-ci",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    ".github/workflows/ci.yml"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "Workflow not run on GitHub macos-15 runner; iPhone 16 simulator availability there not confirmed.",
+    "Local validation used iPhone 17 (iOS 26.0) instead of iPhone 16.",
+    "actionlint not installed; YAML syntax check only."
+  ]
+}

@@ -11,6 +11,8 @@ Generated on 2026-12-19 from the [N=3 runs](../2026-12-14-skill-n3/README.md) of
 
 The gap between turn 1 and turn 2 (waiting for the next prompt) is not counted. Raw streams stay outside the repository.
 
+> **Correction (2026-12-19, after re-measurement).** The causal reading below, that a failed by-name destination attempt costs about two minutes, was not reproduced. Six later runs on Xcode 27.3 show the mismatch error in 5 of 6 runs, but each failed call took 1-2 s; the 122 s calls did not recur. Why runs 47 and 49 took 122 s is unexplained. See the [before runs](../2026-12-19-simulator-rule-before/README.md). The timings and the call-by-call facts in the tables stay as measured; the "what it means" statements and the Decision do not.
+
 ## Result
 
 | Run | Skill | Total | Tool time | Model time | Model share | Slowest tool call |
@@ -57,4 +59,4 @@ The gap between turn 1 and turn 2 (waiting for the next prompt) is not counted. 
 
 ## Decision
 
-Recommended: write the simulator selection rule as its own small change and measure ci and migrate with N=3 before and after. Do not touch skill bodies for speed beyond that rule; the [slimming review](../2026-12-16-slimming-review/README.md) found body length is not what drives latency, and this analysis agrees.
+Superseded by the correction at the top. The simulator selection rule was not pursued: re-measurement shows a few seconds to gain, not two minutes. Slimming bodies for speed is still not recommended; see the [slimming review](../2026-12-16-slimming-review/README.md).

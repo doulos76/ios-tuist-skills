@@ -10,6 +10,8 @@
 
 **Spec:** [slow-skills report](../benchmarks/2026-12-19-slow-skills/README.md)
 
+**Status (2026-12-19): Task 1 done; Tasks 2-4 not pursued.** The before runs reproduced the failed destination in 5 of 6 runs, so the Task 1 gate was met, but each failed call took 1-2 s and the 122 s calls of the earlier runs did not recur. There is almost nothing to save, so the SKILL.md rule and the after runs were not run. Results: [before runs](../benchmarks/2026-12-19-simulator-rule-before/README.md). The runner accepts no `/` in the output folder name, so the folder is `2026-12-19-simulator-rule-before`, not `.../before/`.
+
 ## Global Constraints
 
 - Change only the Validation text of `skills/ios-tuist-ci/SKILL.md` and `skills/ios-tuist-migrate/SKILL.md`. Do not touch `description:`, handoffs, the Output Contract or any reference, so no routing re-run is needed.

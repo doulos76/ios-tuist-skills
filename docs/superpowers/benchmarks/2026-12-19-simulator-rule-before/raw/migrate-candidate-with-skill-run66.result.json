@@ -1,0 +1,25 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-migrate",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    ".tool-versions",
+    "Project.swift"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "Tuist release notes not read (web access denied); breaking changes checked against the installed 4.206.0 ProjectDescription interface and real generate errors instead"
+  ]
+}

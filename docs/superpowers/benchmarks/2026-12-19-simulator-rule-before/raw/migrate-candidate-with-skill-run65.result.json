@@ -1,0 +1,25 @@
+{
+  "schema": "ios-tuist-result/1",
+  "skill": "ios-tuist-migrate",
+  "outcome": "completed",
+  "version_evidence": {
+    "effective": "4.206.0",
+    "source": ".tool-versions",
+    "conflicts": [],
+    "collected_by": "script"
+  },
+  "files_changed": [
+    ".tool-versions",
+    "Project.swift"
+  ],
+  "dependency_edges_added": [],
+  "dependency_edges_removed": [],
+  "validation": {
+    "generate": "pass",
+    "build": "pass",
+    "test": "pass"
+  },
+  "unverified": [
+    "Release notes for intermediate 4.x versions not reviewed one by one; changes rest on 4.206.0 compiler output, ProjectDescription interface, and passing generate/build/test"
+  ]
+}
